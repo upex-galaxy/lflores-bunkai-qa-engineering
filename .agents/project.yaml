@@ -198,9 +198,6 @@ orchestration:
       effort: high
   orchestrator_name: Orca
   orchestrator_cli: orca
-  message_verb: orca orchestration
-  terminal_verb: orca terminal
-  orchestrator_skills: [orca-cli, orchestration]
 
 updater:
   protected_paths: [scripts/api-login.test.ts] # extra synced files this project has hand-merged and wants the updater to stop overwriting (same semantics as the built-in watchlist)
