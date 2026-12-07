@@ -175,7 +175,7 @@ git_strategy:
   meta:
     setup_version: 1
     created: 2026-06-20 # YYYY-MM-DD stamped by Strategy Setup
-    policy_verified: 2026-11-28 # stamped by `bun run git:policy verify --stamp` when in parity
+    policy_verified: 2026-12-07 # stamped by `bun run git:policy verify --stamp` when in parity
     policy_source: accepted # verified | accepted — stamped alongside policy_verified
     strategy_source: chosen # inherited | chosen — this project ran Strategy Setup on 2026-06-20, not a default nobody picked
 
@@ -211,7 +211,7 @@ evidence:
     - { id: lint, cmd: bun run lint:check, where: [pre-push, ci] }
     - { id: types, cmd: bun run types:check, where: [pre-push, ci] }
     - { id: unit, cmd: bun test, where: [pre-push, ci] }
-    - { id: repo-gates, cmd: bun run repo:check, where: [ci] }
+    - { id: repo-gates, cmd: bun run repo:gates, where: [ci] }
   agentic:
     - id: board-screens
       kind: screenshots
@@ -224,6 +224,7 @@ evidence:
       tool: bun
       envs: [local]
       min_depth: standard
+      cmd: bun test --pass-with-no-tests ./scripts ./cli --reporter=junit --reporter-outfile={out}/junit.xml
       paths:
         [
           '.github/workflows/**',
@@ -252,6 +253,7 @@ evidence:
       tool: playwright
       envs: [local, staging]
       min_depth: standard
+      cmd: TEST_ENV={env} PLAYWRIGHT_JUNIT_OUTPUT_NAME={out}/junit.xml bun run test --reporter=junit {changed}
       paths: ['tests/**', 'api/**', 'playwright.config.ts']
     - id: evidence-page-screens
       kind: screenshots
@@ -288,8 +290,10 @@ evidence:
       - { paths: ['**/*.md', 'docs/**', '.agents/instructions/**'], depth: none }
       - { paths: ['.agents/skills/**'], depth: none }
       - { paths: ['cli/sprint-board/app/**', 'cli/evidence-page/**'], depth: light }
-      - { paths: ['tests/**', 'api/**'], depth: standard }
       - { paths: ['tests/components/**', 'tests/fixtures/**', 'playwright.config.ts'], depth: deep }
+      - { paths: ['tests/**/e2e/**', 'tests/**/integration/**'], depth: standard }
+      - { paths: ['tests/utils/**/*.test.ts'], depth: none }
+      - { paths: ['tests/**', 'api/**'], depth: standard }
   human:
     paths:
       - '.github/workflows/**'

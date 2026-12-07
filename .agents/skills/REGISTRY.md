@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-11-28T15:54:49.579Z`
+> Generated: `2026-12-07T21:46:42.984Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-qa-core/references/skill-resolver.md`
 
@@ -8,7 +8,7 @@ This file is the per-session compact-rules cache for the Skill Resolver protocol
 The orchestrator copies one or more `## Skill: <slug>` blocks below into every subagent briefing under `## Project Standards (auto-resolved)`.
 Subagents trust those compact rules and only read the full SKILL.md when explicitly instructed.
 
-Skills indexed: 33
+Skills indexed: 30
 
 ---
 ## Skill: acli
@@ -195,14 +195,17 @@ Skills indexed: 33
 **Purpose**: Evidence-Driven Delivery doctrine: the agent commits, pushes and merges on its own once the project's required evidence passes.
 
 **Compact Rules**:
-- Deliver on evidence: under `git_strategy.policy.direct_push_to_protected: evidence`, push without asking when the pre-push gate passes; under `merge_mode` `auto` or `human-approves`, merge on green: host auto-merge where the host requires the checks, the agent's own merge where it does not (the shipped default). The gate's verdict is the decision. A failed gate means no push and no question: fix forward and retry.
+- Start every change with `bun run edd plan`, before its first commit. It prints the depth, each agentic check the change needs with the command its tester runs and the folder its report goes in, and the next command to run. Run it again after the commit to get the real artifact folder.
+- Deliver on evidence: under `git_strategy.policy.direct_push_to_protected: evidence` (the declared solo-main exception), push without asking when the pre-push gate passes; under `merge_mode` `auto` or `human-approves`, merge on green: host auto-merge where the host requires the checks (the `forbidden` PR-flow default), the agent's own merge where it does not. The gate's verdict is the decision. A failed gate means no push and no question: fix forward and retry.
 - Only the gate writes the record (`bun run edd gate` before a push, `bun run edd verify --ci` in CI), and only `bun run edd attest` creates the evidence commit. Never write either by hand, never edit one after the fact.
 - Depth may be raised (`--depth`), never lowered, and no required check is skipped. A check that cannot run (environment down, tool missing) is reported and the delivery waits; lowering depth means editing the contract, which is a change like any other.
+- Run `local` checks (screenshots, test runs, app screens) on the localhost of the cloud session or VM where the branch lives. Work starts in a cloud session on its own branch whenever the harness allows it. When the harness cannot start one, do not start apps or heavy test runs on the person's own machine. Report the check as one that cannot run and hand it off to whoever launched the session, as a question with options, and the delivery waits.
 - At depth `standard` or deeper, the agentic verdict comes from a session other than the author: a subagent with fresh context or another session, under a label that differs from the author's `Session:` trailer. The label is self-declared, so this guards against honest mistakes, not against a dishonest agent. The author reading its own evidence is not a review.
-- Before any merge, run `bun run git:policy verify --merge <base>`. Exit 0 names the merge: the host requires `edd/evidence`, so `gh pr merge --auto` is safe; or nothing on the host requires a check (the shipped `evidence` push default, a stacked PR, an unprotected trunk) and every contract check is green on the PR head, so the agent merges now with `gh pr merge --<method> --match-head-commit <sha>` (the sha it read) and no `--auto`. Nobody on the host enforces those checks then: the agent does. Under `human-approves` that merge also waits for a person's approval of the head commit, and under `manual` a person merges whatever the host requires. Exit 1 with checks red or pending: wait through the watcher, fix, run it again.
+- A tester session follows `references/tester-recipe.md`: it runs each check as `bun run edd plan` prints it, attests `test-run` and `screenshots` checks with `bun run edd attest --tester <label> --verdict pass`, reports any other check kind to its launcher as one the tool cannot attest yet, and on any harness denial stops and reports it. It never stashes, restores old code, fakes CI events or writes evidence files.
+- Before any merge, run `bun run git:policy verify --merge <base>`. Exit 0 names the merge: the host requires `edd/evidence`, so `gh pr merge --auto` is safe; or nothing on the host requires a check (the declared `evidence` solo-main exception, a stacked PR, an unprotected trunk) and every contract check is green on the PR head, so the agent merges now with `gh pr merge --<method> --match-head-commit <sha>` (the sha it read) and no `--auto`. Nobody on the host enforces those checks then: the agent does. Under `human-approves` that merge also waits for a person's approval of the head commit, and under `manual` a person merges whatever the host requires. Exit 1 with checks red or pending: wait through the watcher, fix, run it again.
 - Merge with a merge commit unless the repo declares another method in `git_strategy.decisions.feature_merge`. A squash folds the evidence commit into a message body and loses its signature.
 - Watch your own PR from the moment it opens until it merges, with the bundled watcher (`references/waiting.md`). It ends itself on MERGED or CLOSED after one last event; then confirm the merge commit is an ancestor of the base.
-- A change to the gate itself (workflows, hooks, the evidence script, the contract, the policy) is delivered like any other change. It takes depth `standard` or deeper, the record flags it as `touches_gate` for the reader, and a repo on `human-approves` lists those paths in CODEOWNERS so a person reviews them there. Nothing else stops it.
+- A change to the contract or gate (workflows, hooks, the evidence script, the contract, the policy) is delivered like any other change: it passes only with normal signed evidence from a separate tester session (at depth `standard` or deeper, `verdict_by` differing from the author's `Session:` trailer), bound to the diff by patch id, with no approval label or extra account. The CI verifier runs from the default branch and reads the contract and `allowed_signers` from the PR base commit when the default-branch contract protects that base branch, else from the default branch; `references/contract.md` and `references/record-and-signature.md` state the rules.
 - People hear from you two ways: the PR announcement posts on its own from the announcement template, wherever `notify.provider` in `.agents/project.yaml` points (`none` posts nothing); every other message to a person is a Slack draft the owner reviews and sends.
 - Ask a person only for the closed list in `references/human-gates.md`. Everything outside it is the agent's call.
 - No policy relaxes the git invariants: no force push, no `--no-verify`, no rewrite of pushed history, no remote branch deletion without confirmation.
@@ -306,7 +309,7 @@ Skills indexed: 33
 - Read the repo state (status, branches, diff, log, fetch, upstream, remotes) at the start of every invocation and report it before acting. A wrong guess about state is the most common git mistake.
 - Resolve the branching strategy from the `git_strategy:` block in `.agents/project.yaml` first, then layout heuristics, then by asking; never pick one silently. Persist the resolution back into that block, not into a separate file and not as policy prose in `AGENTS.md`. The yaml snippets in `references/` (per-strategy field rules, policy examples) are illustrations: a claim about THIS repo's strategy, branches or policy cites `.agents/project.yaml` (or `git:policy verify` output) read in the same turn.
 - When `git_strategy.meta.strategy_source` is `chosen`, the strategy is confirmed, whatever `project.project_name` holds, and there is no offer. Otherwise, when `git_strategy.strategy` is set but `project.project_name` is null, or `meta.strategy_source` is `inherited` (or absent) on a named project, the strategy came from the template and nobody chose it. Treat it as unconfirmed and offer Strategy Setup once per session. Never auto-run it, and on a "no" proceed under the inherited strategy.
-- Before any direct push to a protected branch, read `git_strategy.policy.direct_push_to_protected` in `.agents/project.yaml`. `evidence` pushes without asking when the pre-push gate passes; a failed gate means no push and no question, so fix forward and retry. `allowed` is a standing authorization to push without asking and without a gate (asking anyway collapses it into `confirm`). `confirm` asks before every push, because the team chose it. `forbidden` never direct-pushes and routes through a PR. A missing or null value reads as `evidence`. For a PR, `git_strategy.policy.merge_mode` decides: `auto` (missing or null reads as this) and `human-approves` merge on green after `bun run git:policy verify --merge` (host auto-merge where the host requires the checks, the agent's own merge where it does not), `manual` stops after opening.
+- Before any direct push to a protected branch, read `git_strategy.policy.direct_push_to_protected` in `.agents/project.yaml`. `evidence` (the declared solo-main exception) pushes without asking when the pre-push gate passes; a failed gate means no push and no question, so fix forward and retry. `allowed` is a standing authorization to push without asking and without a gate (asking anyway collapses it into `confirm`). `confirm` asks before every push, because the team chose it. `forbidden` never direct-pushes and routes through a PR. A missing or null value reads as `forbidden`. For a PR, `git_strategy.policy.merge_mode` decides: `auto` (missing or null reads as this) and `human-approves` merge on green after `bun run git:policy verify --merge` (host auto-merge where the host requires the checks, the agent's own merge where it does not), `manual` stops after opening.
 - Never amend, rebase or otherwise rewrite a pushed commit (Critical Rule #6, an invariant: no authorization relaxes it). Fix forward with a new commit.
 - Force push, `--force-with-lease` and `--no-verify` are a human gate: ask the user, and never use one on a shared branch.
 - Never run a repo-wide discard (`git restore .`, `git checkout -- .`, `git reset --hard`, untargeted `git stash`, `git clean -f`): concurrent sessions may share this working tree. Discard only explicit paths this session modified, and when ownership is unclear, stop and ask.
@@ -441,66 +444,6 @@ Skills indexed: 33
 
 ---
 
-## Skill: playwright-best-practices
-
-> ⚠ LOW-CONFIDENCE (extraction strategy B): bullets scraped without context — read the full SKILL.md before relying on any rule below.
-
-**Purpose**: (no description in frontmatter)
-
-**Compact Rules**:
-- ---
-- name: playwright-best-practices
-- description: Use when writing Playwright tests, fixing flaky tests, debugging failures, implementing Page Object Model, configuring CI/CD, optimizing performance, mocking APIs, handling authentication or OAuth, testing accessibility (axe-core), file uploads/downloads, date/time mocking, WebSockets, geolocation, permissions, multi-tab/popup flows, mobile/responsive layouts, touch gestures, GraphQL, error handling, offline mode, multi-user collaboration, third-party services (payments, email verification), console error monitoring, global setup/teardown, test annotations (skip, fixme, slow), test tags (@smoke, @fast, @critical, filtering with --grep), project dependencies, security testing (XSS, CSRF, auth), performance budgets (Web Vitals, Lighthouse), iframes, component testing, canvas/WebGL, service workers/PWA, test coverage, i18n/localization, Electron apps, or browser extension testing. Covers E2E, component, API, visual, accessibility, security, Electron, and extension testing.
-- license: MIT
-- metadata:
-- author: currents.dev
-- version: "1.1"
-- ---
-- This skill provides comprehensive guidance for all aspects of Playwright test development, from writing new tests to debugging and maintaining existing test suites.
-- Consult these references based on what you're doing:
-- **When to use**: Creating new test files, writing test cases, implementing test scenarios
-- **When to use**: Testing mobile devices, touch interactions, responsive layouts
-- **When to use**: Testing WebSockets, geolocation, permissions, multi-tab flows
-- **When to use**: Test failures, element not found, timeouts, unexpected behavior
-- **When to use**: Testing error states, offline mode, network failures, validation
-- (truncated — read full SKILL.md for the rest)
-
-**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
-
-> Source: `.agents/skills/playwright-best-practices/SKILL.md` · phase: `unknown` · kind: `unknown` · extraction strategy: B
-
----
-
-## Skill: playwright-cli
-
-> ⚠ LOW-CONFIDENCE (extraction strategy B): bullets scraped without context — read the full SKILL.md before relying on any rule below.
-
-**Purpose**: (no description in frontmatter)
-
-**Compact Rules**:
-- ---
-- name: playwright-cli
-- description: Automate browser interactions, test web pages and work with Playwright tests.
-- allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*)
-- ---
-- playwright-cli open
-- playwright-cli goto https://playwright.dev
-- playwright-cli click e15
-- playwright-cli type "page.click"
-- playwright-cli press Enter
-- playwright-cli screenshot
-- playwright-cli close
-- playwright-cli open
-- playwright-cli open https://example.com/
-- playwright-cli goto https://playwright.dev
-- (truncated — read full SKILL.md for the rest)
-
-**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
-
-> Source: `.agents/skills/playwright-cli/SKILL.md` · phase: `unknown` · kind: `unknown` · extraction strategy: B
-
----
-
 ## Skill: pr-review-lead
 
 **Purpose**: Reviews a colleague's test-automation pull request as a QA lead, citing doctrine or code for every finding.
@@ -607,36 +550,6 @@ Skills indexed: 33
 **Read full SKILL.md when**: driving the CI commands, applying the GO/CAUTION/NO-GO scoring table, resolving a borderline classification, wiring the TMS artifacts, or writing the report.
 
 > Source: `.agents/skills/regression-testing/SKILL.md` · phase: `unknown` · kind: `workflow` · stage owner · extraction strategy: A
-
----
-
-## Skill: resend-cli
-
-> ⚠ LOW-CONFIDENCE (extraction strategy B): bullets scraped without context — read the full SKILL.md before relying on any rule below.
-
-**Purpose**: (no description in frontmatter)
-
-**Compact Rules**:
-- ---
-- name: resend-cli
-- description: >
-- Operate the Resend platform from the terminal — send emails (including React Email
-- .tsx templates via --react-email), manage domains, contacts, broadcasts, templates,
-- webhooks, API keys, logs, automations, and events via the `resend` CLI. Use when the
-- user wants to run Resend commands in the shell, scripts, or CI/CD pipelines, or
-- send/preview React Email templates. Always load this skill before running `resend`
-- commands — it contains the non-interactive flag contract and gotchas that prevent
-- silent failures.
-- license: MIT
-- metadata:
-- author: resend
-- version: "2.0.1"
-- homepage: https://resend.com/docs/cli-agents
-- (truncated — read full SKILL.md for the rest)
-
-**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
-
-> Source: `.agents/skills/resend-cli/SKILL.md` · phase: `unknown` · kind: `unknown` · extraction strategy: B
 
 ---
 
