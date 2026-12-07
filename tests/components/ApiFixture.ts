@@ -5,6 +5,7 @@ import { AuthApi } from '@api/AuthApi';
 import { AuthoringSweepApi } from '@api/AuthoringSweepApi';
 import { BugsApi } from '@api/BugsApi';
 import { CapabilityGateApi } from '@api/CapabilityGateApi';
+import { ContractApi } from '@api/ContractApi';
 import { CoverageApi } from '@api/CoverageApi';
 import { ModulesApi } from '@api/ModulesApi';
 import { NotificationsApi } from '@api/NotificationsApi';
@@ -36,6 +37,8 @@ export class ApiFixture extends ApiBase {
 
   readonly runs: RunsApi;
 
+  readonly contract: ContractApi;
+
   constructor(options: TestContextOptions) {
     super(options);
 
@@ -50,6 +53,7 @@ export class ApiFixture extends ApiBase {
     this.projects = new ProjectsApi(options);
     this.coverage = new CoverageApi(options);
     this.runs = new RunsApi(options);
+    this.contract = new ContractApi(options);
   }
 
   override setAuthToken(token: string) {
@@ -65,6 +69,7 @@ export class ApiFixture extends ApiBase {
     this.projects.setAuthToken(token);
     this.coverage.setAuthToken(token);
     this.runs.setAuthToken(token);
+    this.contract.setAuthToken(token);
   }
 
   override clearAuthToken() {
@@ -80,5 +85,6 @@ export class ApiFixture extends ApiBase {
     this.projects.clearAuthToken();
     this.coverage.clearAuthToken();
     this.runs.clearAuthToken();
+    this.contract.clearAuthToken();
   }
 }

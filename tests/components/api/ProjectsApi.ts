@@ -14,7 +14,7 @@
  */
 
 import type { APIResponse } from '@playwright/test';
-import type { ErrorEnvelope, Project, ProjectCreateBody, ProjectCreateResponse } from '@schemas/projects.types';
+import type { ErrorEnvelope, Project, ProjectCreateBody, ProjectCreateResponse, ProjectRepositorySettingsPutBody, ProjectRepositorySettingsResponse } from '@schemas/projects.types';
 import type { TestContextOptions } from '@TestContext';
 
 import { ApiBase } from '@api/ApiBase';
@@ -22,7 +22,7 @@ import { expect } from '@playwright/test';
 import { atc, step } from '@utils/decorators';
 
 // Re-export types for consumers that import from ProjectsApi
-export type { ErrorEnvelope, Project, ProjectCreateBody, ProjectCreateResponse } from '@schemas/projects.types';
+export type { ErrorEnvelope, Project, ProjectCreateBody, ProjectCreateResponse, ProjectRepositorySettingsPutBody, ProjectRepositorySettingsResponse } from '@schemas/projects.types';
 
 // ============================================
 // Projects API Component
@@ -57,6 +57,19 @@ export class ProjectsApi extends ApiBase {
     args: { workspaceId: string, body: ProjectCreateBody },
   ): Promise<[APIResponse, ProjectCreateResponse, ProjectCreateBody]> {
     return this.apiPOST<ProjectCreateResponse, ProjectCreateBody>(`/workspaces/${args.workspaceId}/projects`, args.body, { headers: { 'Idempotency-Key': this.data.createTestId('idem') } });
+  }
+
+  @step
+  async getRepositorySettings(projectId: string): Promise<[APIResponse, ProjectRepositorySettingsResponse]> {
+    return this.apiGET<ProjectRepositorySettingsResponse>(`/projects/${projectId}/repository-settings`);
+  }
+
+  @step
+  async saveRepositorySettings(
+    projectId: string,
+    body: ProjectRepositorySettingsPutBody,
+  ): Promise<[APIResponse, ProjectRepositorySettingsResponse, ProjectRepositorySettingsPutBody]> {
+    return this.apiPUT<ProjectRepositorySettingsResponse, ProjectRepositorySettingsPutBody>(`/projects/${projectId}/repository-settings`, body);
   }
 
   // ============================================
@@ -125,5 +138,25 @@ export class ProjectsApi extends ApiBase {
     expect(body.error.message).toContain('atc:write');
 
     return [response, body];
+  }
+
+  @atc('BK-2313')
+  async rejectRepositoryUrlSaveForNonAdmin(
+    args: { projectId: string, currentUrl: string, newUrl: string },
+  ): Promise<[APIResponse, ErrorEnvelope, ProjectRepositorySettingsPutBody]> {
+    const [response, body, payload] = await this.apiPUT<ErrorEnvelope, ProjectRepositorySettingsPutBody>(
+      `/projects/${args.projectId}/repository-settings`,
+      { repository_url: args.newUrl },
+    );
+
+    expect(response.status()).toBe(403);
+    expect(body.error.code).toBe('forbidden');
+    expect((body.error.details as { reason?: string } | undefined)?.reason).toBe('admin_required');
+
+    const [readResponse, stored] = await this.getRepositorySettings(args.projectId);
+    expect(readResponse.status()).toBe(200);
+    expect(stored.repository_settings.repository_url).toBe(args.currentUrl);
+
+    return [response, body, payload];
   }
 }
