@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-07T22:46:22.900Z",
+  "generatedAt": "2026-12-07T22:51:04.541Z",
   "components": {
     "api": [
       {
@@ -269,14 +269,19 @@
         "relativePath": "tests/components/api/ProjectsApi.ts",
         "atcs": [
           {
+            "id": "BK-2313",
+            "method": "rejectRepositoryUrlSaveForNonAdmin",
+            "line": 143
+          },
+          {
             "id": "BK-684",
             "method": "createProjectSuccessfully",
-            "line": 84
+            "line": 97
           },
           {
             "id": "BK-685",
             "method": "rejectProjectCreationMissingCapability",
-            "line": 116
+            "line": 129
           }
         ]
       },
@@ -431,7 +436,7 @@
   ],
   "summary": {
     "totalComponents": 14,
-    "totalATCs": 63,
+    "totalATCs": 64,
     "apiComponents": 12,
     "uiComponents": 2,
     "stepsModules": 1

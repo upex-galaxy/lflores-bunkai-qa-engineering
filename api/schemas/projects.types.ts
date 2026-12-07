@@ -28,3 +28,9 @@ export type Project = components['schemas']['Project'];
 
 /** Canonical error envelope — 400 / 401 / 403 / 409 / 422 depending on the failure. */
 export type ErrorEnvelope = components['schemas']['ErrorEnvelope'];
+
+export type ProjectRepositorySettings = components['schemas']['ProjectRepositorySettings'];
+
+export type ProjectRepositorySettingsResponse = components['schemas']['ProjectRepositorySettingsResponse'];
+
+export type ProjectRepositorySettingsPutBody = components['schemas']['ProjectRepositorySettingsPutBody'];
