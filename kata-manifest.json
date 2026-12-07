@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-11-28T15:53:05.316Z",
+  "generatedAt": "2026-12-07T22:46:22.900Z",
   "components": {
     "api": [
       {
@@ -168,6 +168,18 @@
             "id": "BK-683",
             "method": "allowViewerRoleWithCapability",
             "line": 180
+          }
+        ]
+      },
+      {
+        "name": "ContractApi",
+        "file": "ContractApi.ts",
+        "relativePath": "tests/components/api/ContractApi.ts",
+        "atcs": [
+          {
+            "id": "BK-2317",
+            "method": "verifyRunBranchFilterAndRepositorySettingsAreDocumented",
+            "line": 21
           }
         ]
       },
@@ -418,9 +430,9 @@
     }
   ],
   "summary": {
-    "totalComponents": 13,
-    "totalATCs": 62,
-    "apiComponents": 11,
+    "totalComponents": 14,
+    "totalATCs": 63,
+    "apiComponents": 12,
     "uiComponents": 2,
     "stepsModules": 1
   }
