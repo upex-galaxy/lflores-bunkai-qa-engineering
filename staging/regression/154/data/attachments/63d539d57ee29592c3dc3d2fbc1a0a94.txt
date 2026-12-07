@@ -1,0 +1,6 @@
+✅ [BK-480] rejectAssignToNonMember - PASS (149ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/7771919d-f367-4948-826c-6ee60d742e4b
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API NOK: 422 - https://staging-upexbunkai.vercel.app/api/v1/bugs/7f791394-aa7c-4286-bc85-bce0d1e04fa6/assign
+✅ [BK-481] rejectAssignToViewer - PASS (143ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/7f791394-aa7c-4286-bc85-bce0d1e04fa6

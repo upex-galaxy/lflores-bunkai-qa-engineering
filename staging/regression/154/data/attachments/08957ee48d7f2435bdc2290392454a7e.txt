@@ -1,0 +1,6 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/bugs/5c64d3d1-cf96-4f05-8d7d-45c8dc727fed/status
+❌ [BK-486] rejectWriteActionForViewer - FAIL: expect(received).toBe(expected) // Object.is equality
+
+Expected: "not_a_member"
+Received: "forbidden_role"
