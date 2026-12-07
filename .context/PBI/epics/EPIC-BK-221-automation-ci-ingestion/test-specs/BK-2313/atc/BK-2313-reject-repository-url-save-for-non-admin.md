@@ -11,7 +11,7 @@
 ## Signature
 
 ```typescript
-rejectRepositoryUrlSaveForNonAdmin(args: { projectId: string, currentUrl: string, newUrl: string }): Promise<[APIResponse, ErrorEnvelope]>
+rejectRepositoryUrlSaveForNonAdmin(args: { projectId: string, currentUrl: string, newUrl: string }): Promise<[APIResponse, ErrorEnvelope, ProjectRepositorySettingsPutBody]>
 ```
 
 ## Precondition contract (test-level)

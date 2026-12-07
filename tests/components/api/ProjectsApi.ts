@@ -143,8 +143,8 @@ export class ProjectsApi extends ApiBase {
   @atc('BK-2313')
   async rejectRepositoryUrlSaveForNonAdmin(
     args: { projectId: string, currentUrl: string, newUrl: string },
-  ): Promise<[APIResponse, ErrorEnvelope]> {
-    const [response, body] = await this.apiPUT<ErrorEnvelope, ProjectRepositorySettingsPutBody>(
+  ): Promise<[APIResponse, ErrorEnvelope, ProjectRepositorySettingsPutBody]> {
+    const [response, body, payload] = await this.apiPUT<ErrorEnvelope, ProjectRepositorySettingsPutBody>(
       `/projects/${args.projectId}/repository-settings`,
       { repository_url: args.newUrl },
     );
@@ -157,6 +157,6 @@ export class ProjectsApi extends ApiBase {
     expect(readResponse.status()).toBe(200);
     expect(stored.repository_settings.repository_url).toBe(args.currentUrl);
 
-    return [response, body];
+    return [response, body, payload];
   }
 }

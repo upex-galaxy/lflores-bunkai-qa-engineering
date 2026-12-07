@@ -14,7 +14,8 @@ test.describe('BK-228: Repository URL role guard', { tag: ['@high', '@regression
 
       await useIdentity(api, 'owner', { withSession: true });
       api.clearAuthToken();
-      const [, saved] = await api.projects.saveRepositorySettings(QA_WORKSPACE_CI_PROJECT_ID, { repository_url: CURRENT_URL });
+      const [savedResponse, saved] = await api.projects.saveRepositorySettings(QA_WORKSPACE_CI_PROJECT_ID, { repository_url: CURRENT_URL });
+      expect(savedResponse.status()).toBe(200);
       expect(saved.repository_settings.repository_url).toBe(CURRENT_URL);
 
       await useIdentity(api, role, { withSession: true });
