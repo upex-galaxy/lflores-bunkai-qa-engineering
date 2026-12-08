@@ -10,12 +10,12 @@
 import { request as apiRequest } from '@playwright/test';
 import { config, expect, test } from '@TestFixture';
 
-test.describe('BK-166: User Session API', { tag: ['@critical'] }, () => {
+test.describe('BK-166: User Session API', { tag: ['@regression'] }, () => {
   /**
    * Validates that the auth token is automatically loaded from api-state.json
    * and can be used to make authenticated API calls.
    */
-  test('BK-166: should get current user with valid token', async ({ api }) => {
+  test('BK-166: should get current user with valid token', { tag: ['@critical'] }, async ({ api }) => {
     // The token is automatically loaded from api-state.json by ApiFixture
     // Use helper (not ATC) — this is a read-only verification
     const [response, userData] = await api.auth.getCurrentUser();
@@ -37,7 +37,7 @@ test.describe('BK-166: User Session API', { tag: ['@critical'] }, () => {
    * the request cookie-authenticated. An explicit empty `storageState` is
    * required to actually reach an unauthenticated state.
    */
-  test('BK-166: should fail without token', async () => {
+  test('BK-166: should fail without token', { tag: ['@critical'] }, async () => {
     // baseURL + a leading-slash path resolves as origin-absolute (drops
     // the /api/v1 prefix per WHATWG URL rules) — pass the full URL instead.
     const anonymous = await apiRequest.newContext({ storageState: { cookies: [], origins: [] } });

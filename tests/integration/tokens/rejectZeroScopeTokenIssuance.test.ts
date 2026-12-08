@@ -11,7 +11,7 @@
 import { expect, test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-499: Zero-Scope Token Issuance API', { tag: ['@critical'] }, () => {
+test.describe('BK-499: Zero-Scope Token Issuance API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-672
    *

@@ -19,7 +19,7 @@ import { QA_WORKSPACE_ID, QA_WORKSPACE_MODULE_ID, QA_WORKSPACE_PROJECT_ID } from
 import { test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-498: Authoring Sweep — reject writes across families', { tag: ['@critical'] }, () => {
+test.describe('BK-498: Authoring Sweep — reject writes across families', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-559
    *

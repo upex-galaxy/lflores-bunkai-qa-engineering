@@ -40,12 +40,12 @@ async function advanceTo(api: ApiFixture, bugId: string, target: 'in_progress' |
   }
 }
 
-test.describe('BK-264: Bug Status Transition API', { tag: ['@critical'] }, () => {
+test.describe('BK-264: Bug Status Transition API', { tag: ['@regression'] }, () => {
   /**
    * ATC: BK-479 (single test, not parametrized — the 3 Examples rows are a
    * sequential lifecycle chain on ONE bug, not independent partitions).
    */
-  test('BK-264: should advance status through every legal forward transition', async ({ api }) => {
+  test('BK-264: should advance status through every legal forward transition', { tag: ['@critical'] }, async ({ api }) => {
     test.skip(!isIdentityProvisioned('member'), 'BK-264: config.testMember not provisioned for this environment');
 
     await useIdentity(api, 'owner');

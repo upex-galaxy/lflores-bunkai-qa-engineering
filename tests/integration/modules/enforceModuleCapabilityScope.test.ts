@@ -23,7 +23,7 @@ import { QA_WORKSPACE_ID, QA_WORKSPACE_MODULE_ID, QA_WORKSPACE_PROJECT_ID } from
 import { test } from '@TestFixture';
 import { isIdentityProvisioned, useIdentity } from '@utils/auth';
 
-test.describe('BK-498: Module Capability Scope API', { tag: ['@critical'] }, () => {
+test.describe('BK-498: Module Capability Scope API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-556
    *

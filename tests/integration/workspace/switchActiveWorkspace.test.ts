@@ -29,7 +29,7 @@ import { useIdentity } from '@utils/auth';
  */
 const WORKSPACE_SUSPENDED_ID = '4527091f-47ff-44f8-a8d6-560122fb52de'; // QA Suspended Membership Fixture
 
-test.describe('BK-6: Workspace Switch API', { tag: ['@critical'] }, () => {
+test.describe('BK-6: Workspace Switch API', { tag: ['@regression'] }, () => {
   /**
    * ATC: BK-250
    *
@@ -39,6 +39,7 @@ test.describe('BK-6: Workspace Switch API', { tag: ['@critical'] }, () => {
    */
   test(
     'BK-6: should update active workspace context when switching to a workspace given the user is an active member',
+    { tag: ['@critical'] },
     async ({ api }) => {
       // Precondition: act as the cached owner (useIdentity, ADR-0029)
       await useIdentity(api, 'owner', { withSession: true });

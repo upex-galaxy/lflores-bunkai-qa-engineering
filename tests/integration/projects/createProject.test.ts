@@ -13,7 +13,7 @@ import { WORKSPACE_NOT_MEMBER_ID } from '@data/constants';
 import { test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-499: Project creation capability gate', { tag: ['@critical'] }, () => {
+test.describe('BK-499: Project creation capability gate', { tag: ['@regression'] }, () => {
   /**
    * ATC: BK-684
    *
@@ -23,6 +23,7 @@ test.describe('BK-499: Project creation capability gate', { tag: ['@critical'] }
    */
   test(
     'BK-499: should create a project given a correctly-scoped, member-role PAT',
+    { tag: ['@critical'] },
     async ({ api }) => {
       await useIdentity(api, 'owner', { withSession: true });
 

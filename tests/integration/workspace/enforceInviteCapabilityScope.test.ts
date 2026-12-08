@@ -12,7 +12,7 @@ import { expect, test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 import { getOwnedWorkspace } from '@utils/workspace';
 
-test.describe('BK-497: Workspace Invite Capability Scope API', { tag: ['@critical'] }, () => {
+test.describe('BK-497: Workspace Invite Capability Scope API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-544
    *

@@ -11,7 +11,7 @@
 import { config, test } from '@TestFixture';
 import { isIdentityProvisioned, useIdentity } from '@utils/auth';
 
-test.describe('BK-499: Session-only routes allow cookie sessions', { tag: ['@critical'] }, () => {
+test.describe('BK-499: Session-only routes allow cookie sessions', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-680
    *

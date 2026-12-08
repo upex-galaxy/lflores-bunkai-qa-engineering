@@ -11,7 +11,7 @@
 import { test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-497: Session Token Lifecycle API', { tag: ['@critical'] }, () => {
+test.describe('BK-497: Session Token Lifecycle API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-545
    *

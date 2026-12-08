@@ -13,7 +13,7 @@
 import { test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-499: Session-only routes reject Bearer PATs', { tag: ['@critical'] }, () => {
+test.describe('BK-499: Session-only routes reject Bearer PATs', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-678
    *

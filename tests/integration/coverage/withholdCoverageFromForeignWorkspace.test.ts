@@ -14,7 +14,7 @@ import { WORKSPACE_NOT_MEMBER_ID } from '@data/constants';
 import { test } from '@TestFixture';
 import { isIdentityProvisioned, useIdentity } from '@utils/auth';
 
-test.describe('BK-259: Workspace Coverage Non-Disclosure API', { tag: ['@critical'] }, () => {
+test.describe('BK-259: Workspace Coverage Non-Disclosure API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-872
    *
