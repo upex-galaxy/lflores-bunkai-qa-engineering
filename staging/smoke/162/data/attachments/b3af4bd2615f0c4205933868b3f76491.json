@@ -1,0 +1,24 @@
+{
+  "user": {
+    "id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+    "email": "luis-flores-qa@ambuusteln.resend.app"
+  },
+  "session": {
+    "access_token": "***",
+    "refresh_token": "***",
+    "expires_at": 1796738056,
+    "token_type": "[redacted]"
+  },
+  "pat": {
+    "token": "***",
+    "id": "0f44fae8-cace-4714-bba1-1ef39113b8b7",
+    "name": "cli-signin",
+    "scopes": [
+      "atc:read",
+      "atc:write",
+      "run:execute"
+    ],
+    "expires_at": "2026-12-09T12:54:16.801+00:00"
+  },
+  "warning": "Store the PAT token now — it cannot be retrieved later."
+}
