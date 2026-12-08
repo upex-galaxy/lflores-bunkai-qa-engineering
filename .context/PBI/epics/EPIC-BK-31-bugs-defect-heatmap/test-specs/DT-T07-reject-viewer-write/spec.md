@@ -25,7 +25,7 @@ Validates the authorization boundary beyond the AC floor: a workspace member wit
 **Preconditions**: Actor logged in as `STAGING_VIEWER_EMAIL` (role `viewer` in the `BK-264 QA Sandbox` workspace). Target bug exists.
 **Action**: Actor POSTs `/api/v1/bugs/{bug_id}/assign` (action=assign) or `/api/v1/bugs/{bug_id}/status` (action=status-change) with a valid body for that action.
 **Expected Output**:
-- Response is 403 with `code: "forbidden"`, `details.reason: "not_a_member"` for both actions
+- Response is 403 with `code: "forbidden"`, `details.reason: "forbidden_role"` for both actions
 - The bug is unchanged by the rejected request (verified via `GET /bugs/{id}`)
 
 ```gherkin
@@ -33,7 +33,7 @@ Scenario Outline: BK-486 - should reject a write action given the actor is a Vie
   Given a bug exists in workspace "{workspace_id}"
   And the actor is an active member of "{workspace_id}" with role "viewer"
   When the actor POSTs "<endpoint>" with a valid body for that action
-  Then the response is 403 with reason "not_a_member"
+  Then the response is 403 with reason "forbidden_role"
   And the bug is unchanged by the rejected request
 
   Examples: Write actions blocked for Viewer role
@@ -51,4 +51,4 @@ Scenario Outline: BK-486 - should reject a write action given the actor is a Vie
 
 ## Refinement note carried from documentation
 
-The `reason` slug `not_a_member` is imprecise for a Viewer (a Viewer IS an active member, just without write access). The 403 outcome is correct; only the message is imprecise. Non-blocking — asserted as-is (`not_a_member`), not treated as a defect.
+The original `reason` slug, `not_a_member`, was imprecise for a Viewer (a Viewer IS an active member, just without write access). BK-2842 fixed it: a member below the write role now gets `forbidden_role`, and `not_a_member` is kept for non-members.

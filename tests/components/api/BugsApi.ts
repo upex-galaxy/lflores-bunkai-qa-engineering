@@ -132,7 +132,7 @@ export class BugsApi extends ApiBase {
    * 1. POST the action's payload to its endpoint, authenticated as a Viewer-role actor (ACTION)
    * 2. Validate the request is rejected with the canonical error envelope (fixed assertions)
    *
-   * Parametrized (EP): "assign" and "status-change" share the same 403/not_a_member
+   * Parametrized (EP): "assign" and "status-change" share the same 403/forbidden_role
    * outcome shape, so they are two Examples rows of this one ATC — see
    * atc/BK-486-reject-viewer-write.md §6 for the derivation.
    *
@@ -158,7 +158,7 @@ export class BugsApi extends ApiBase {
     // Fixed assertions - validates the rejection and its canonical reason
     expect(response.status()).toBe(403);
     expect(body.error.code).toBe('forbidden');
-    expect((body.error.details as { reason?: string } | undefined)?.reason).toBe('not_a_member');
+    expect((body.error.details as { reason?: string } | undefined)?.reason).toBe('forbidden_role');
 
     return [response, body];
   }
