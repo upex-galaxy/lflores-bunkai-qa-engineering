@@ -19,7 +19,7 @@
  * Fixed assertions:
  *  - response.status() === 403
  *  - body.error.code === 'forbidden'
- *  - body.error.details.reason === 'not_a_member'
+ *  - body.error.details.reason === 'forbidden_role'
  */
 @atc('BK-486')
 async rejectWriteActionForViewer(
@@ -42,7 +42,7 @@ async rejectWriteActionForViewer(
 ### Fixed (inside ATC)
 - `response.status() === 403`
 - `body.error.code === 'forbidden'`
-- `(body.error.details as { reason?: string } | undefined)?.reason === 'not_a_member'`
+- `(body.error.details as { reason?: string } | undefined)?.reason === 'forbidden_role'`
 
 ### Test-level (in test file)
 - `GET /bugs/{id}` (via a new `getBugById` helper) confirms the bug's `status`/`assignee_user_id` are unchanged after the rejected call — composes 2 endpoints, so it's test-level per KATA Rule 6.
@@ -69,7 +69,7 @@ async rejectWriteActionForViewer(
   );
   expect(response.status()).toBe(403);
   expect(body.error.code).toBe('forbidden');
-  expect((body.error.details as { reason?: string } | undefined)?.reason).toBe('not_a_member');
+  expect((body.error.details as { reason?: string } | undefined)?.reason).toBe('forbidden_role');
   return [response, body];
 }
 ```
@@ -78,14 +78,14 @@ async rejectWriteActionForViewer(
 
 | AC | Technique fired | ATCs produced |
 |----|------------------|-----------------|
-| beyond-AC (viewer write rejection) | EP (always) — assign and status-change share the same 403/not_a_member outcome shape | 1 parameterized `@atc('BK-486')`, 2 Examples rows |
+| beyond-AC (viewer write rejection) | EP (always) — assign and status-change share the same 403/forbidden_role outcome shape | 1 parameterized `@atc('BK-486')`, 2 Examples rows |
 
 **Equivalence Partitioning detail:**
 
 | Input (endpoint) | Expected output | Same ATC? |
 |---|---|---|
-| `/assign` | 403, forbidden, not_a_member | Yes |
-| `/status` | 403, forbidden, not_a_member | Yes — same behavior shape, merged into the same parameterized ATC |
+| `/assign` | 403, forbidden, forbidden_role | Yes |
+| `/status` | 403, forbidden, forbidden_role | Yes — same behavior shape, merged into the same parameterized ATC |
 
 **Boundary Value Analysis detail**: N/A — no range/limit/length/date-window involved.
 
