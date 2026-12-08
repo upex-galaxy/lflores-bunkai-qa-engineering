@@ -13,7 +13,7 @@
 import { expect, test } from '@TestFixture';
 import { isIdentityProvisioned, useIdentity } from '@utils/auth';
 
-test.describe('BK-259: Workspace Coverage Scope Gate API', { tag: ['@critical'] }, () => {
+test.describe('BK-259: Workspace Coverage Scope Gate API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-873
    *

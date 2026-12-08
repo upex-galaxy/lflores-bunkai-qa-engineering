@@ -40,7 +40,7 @@ function expectedPercent(bound: number, total: number): number | null {
   return Math.min(99, Math.max(1, Math.round((bound / total) * 100)));
 }
 
-test.describe('BK-259: Home Workspace Coverage Card', { tag: ['@regression'] }, () => {
+test.describe('BK-259: Home Workspace Coverage Card', { tag: ['@critical', '@regression'] }, () => {
   // State shared between the test and its `afterEach`. Safe because this suite
   // runs serially (`workers: 1`, `fullyParallel: false`) and the hook resets it.
   // `seedSteps` is created BEFORE anything is seeded and records every id it

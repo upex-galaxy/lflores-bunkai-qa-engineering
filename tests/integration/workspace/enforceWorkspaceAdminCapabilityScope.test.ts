@@ -14,7 +14,7 @@ import { test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 import { getOwnedWorkspace } from '@utils/workspace';
 
-test.describe('BK-497: Workspace Admin Capability Scope API', { tag: ['@critical'] }, () => {
+test.describe('BK-497: Workspace Admin Capability Scope API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-550
    *

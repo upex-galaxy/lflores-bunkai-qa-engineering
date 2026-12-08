@@ -33,7 +33,7 @@ async function fileFreshBug(api: ApiFixture, label: string): Promise<BugDetail> 
   return filed.bug;
 }
 
-test.describe('BK-264: Bug Action Attribution', { tag: ['@critical'] }, () => {
+test.describe('BK-264: Bug Action Attribution', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-487 (row 1) — owner performs an assign; the activity row's actor
    * must be the owner, never the resulting assignee (member2).

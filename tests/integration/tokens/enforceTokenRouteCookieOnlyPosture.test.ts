@@ -13,7 +13,7 @@ import { INVALID_BEARER_TOKEN } from '@data/constants';
 import { expect, test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-497: Token Route Cookie-Only Posture API', { tag: ['@critical'] }, () => {
+test.describe('BK-497: Token Route Cookie-Only Posture API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-552
    *

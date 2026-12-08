@@ -70,7 +70,7 @@ async function buildSampledReadGatedRoutes(api: ApiFixture): Promise<CapabilityG
   ];
 }
 
-test.describe('BK-499: Capability Gate API', { tag: ['@critical'] }, () => {
+test.describe('BK-499: Capability Gate API', { tag: ['@high'] }, () => {
   /**
    * ATC: BK-675
    *
