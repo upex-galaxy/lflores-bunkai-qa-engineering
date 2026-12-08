@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "forbidden",
+    "message": "Changing a defect's status requires the member role or higher.",
+    "details": {
+      "reason": "forbidden_role"
+    },
+    "request_id": "1a3c77bc-d043-413c-9635-59cbdfe0fb20"
+  }
+}
