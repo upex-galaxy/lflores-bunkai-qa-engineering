@@ -29,13 +29,13 @@ One row per skill this project authored: the `<aspect>-context` skills `project-
 
 ## Git Strategy (this repository)
 
-This project's `git_strategy.strategy` is **`solo-main`** (set via Strategy Setup on 2026-06-20 — single maintainer, single long-lived `main` branch). Push policy was tightened 2026-08-20 to `forbidden` (all code changes via branch + PR), with a `*.md`-only exception added 2026-08-21. To change strategy: ask git-flow-master to "set up our git strategy".
+This project's `git_strategy.strategy` is **`solo-main`** (set via Strategy Setup on 2026-06-20 — single maintainer, single long-lived `main` branch). Push policy is `forbidden`: every change, documentation included, lands through a branch + PR. To change strategy: ask git-flow-master to "set up our git strategy".
 
 **Accepted divergence — declared policy vs enforced ruleset.**
 
-`git_strategy.policy.accepted_divergences` (`.agents/project.yaml`) declares intentional gaps between this project's policy and what the GitHub ruleset actually enforces — `bun run git:policy verify` reads that block, not this prose. This project has two open entries: `main.require_code_owner_review` (host requires it, but no CODEOWNERS file exists yet — accepted 2026-08-22, pending a team decision) and `admin_bypass` (declared `true` as policy intent, but the host ruleset doesn't currently grant it — same date, same pending decision). <!-- volatile-ok: dated decision record (2026-08-22), not a live status -->
+`git_strategy.policy.accepted_divergences` (`.agents/project.yaml`) declares intentional gaps between this project's policy and what the GitHub ruleset actually enforces — `bun run git:policy verify` reads that block, not this prose. Each entry there carries its own field, date and reason, so read the block for the open ones instead of a copy here.
 
-Operational consequence: `verify` reports both under `ACCEPTED` and exits 0; only UNACCEPTED drift blocks. It runs automatically in the pre-push hook and in `bun run repo:check`. `bun run git:policy apply` preserves the host's side of accepted fields instead of deriving them away. Mechanism doc: `.agents/skills/git-flow-master/references/ruleset-parity.md`.
+Operational consequence: `verify` reports each accepted entry under `ACCEPTED` and exits 0; only UNACCEPTED drift blocks. It runs automatically in the pre-push hook and in `bun run repo:check`. `bun run git:policy apply` preserves the host's side of accepted fields instead of deriving them away. Mechanism doc: `.agents/skills/git-flow-master/references/ruleset-parity.md`.
 
 ---
 

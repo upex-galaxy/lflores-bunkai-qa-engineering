@@ -111,8 +111,8 @@ environments:
   local:
     web_url: 'http://localhost:3000' # Frontend URL for local env (e.g. http://localhost:3000)
     api_url: 'http://localhost:3000/api/v1' # API base URL for local env (e.g. http://localhost:3000/api)
-    db_mcp: staging-dbhub # No separate local Postgres — local dev shares the same Supabase project as staging (single dbhub.toml source)
-    api_mcp: local-openapi # MCP server name for local API (e.g. myproject-local-api)
+    db_mcp: dbhub # No separate local Postgres — local dev shares the same Supabase project as staging (single dbhub.toml source)
+    api_mcp: openapi # Server name in .mcp.json; API_BASE_URL in .env decides which environment it reads
   qa:
     web_url: null # TODO: Frontend URL for qa env (e.g. https://qa.myproject.com)
     api_url: null # TODO: API base URL for qa env (e.g. https://api-qa.myproject.com)
@@ -121,8 +121,8 @@ environments:
   staging:
     web_url: 'https://staging-upexbunkai.vercel.app' # Frontend URL for staging env (e.g. https://staging.myproject.com)
     api_url: 'https://staging-upexbunkai.vercel.app/api/v1' # API base URL for staging env (e.g. https://api-staging.myproject.com)
-    db_mcp: staging-dbhub # MCP server name for staging DB (e.g. myproject-staging-db)
-    api_mcp: staging-openapi # MCP server name for staging API (e.g. myproject-staging-api)
+    db_mcp: dbhub # Server name in .mcp.json; DBHUB_* in .env decides which database it reads
+    api_mcp: openapi # Server name in .mcp.json; API_BASE_URL in .env decides which environment it reads
   production:
     web_url: null # TODO: Frontend URL for production env (e.g. https://myproject.com)
     api_url: null # TODO: API base URL for production env (e.g. https://api.myproject.com)
@@ -137,7 +137,7 @@ environments:
 git_strategy:
   strategy: solo-main # null until Strategy Setup runs; then one of: solo-main | main-integration | enterprise | trunk-based | gitflow | github-flow | gitlab-flow | sdet
   description: >
-    Single long-lived branch (main); single maintainer. Work lands via PR only (direct pushes to main forbidden, changed 2026-08-20 per user decision) — every code-touching change goes through a work branch + gh pr create. Exception added 2026-08-21 per user decision: a change whose staged files are ALL `.md` (documentation-only — no code, no config, no scripts) may push directly to main; any change touching a single non-`.md` file goes through a work branch + PR as usual. No integration branch, no promotion path, no hotfix ceremony.
+    Single long-lived branch (main); single maintainer. Work lands via PR only (direct pushes to main forbidden, changed 2026-08-20 per user decision) — every change, documentation included, goes through a work branch + gh pr create (the `.md`-only direct-push exception of 2026-08-21 was removed 2026-12-08 per user decision, when pre-push adopted the framework gates). No integration branch, no promotion path, no hotfix ceremony.
   branches:
     production: main # release / default branch
     integration: null # long-lived integration branch name (e.g. staging), or null
@@ -151,11 +151,6 @@ git_strategy:
   policy:
     # how strictly protected branches are guarded (set by Strategy Setup Q4; defaults are safe)
     direct_push_to_protected: forbidden # forbidden | confirm | allowed (solo-main default = allowed; changed to forbidden 2026-08-20 per user decision — all code changes go via PR)
-    direct_push_exceptions: # carve-outs to direct_push_to_protected, evaluated BEFORE the base policy above
-      - condition: all_staged_files_match # added 2026-08-21 per user decision
-        pattern: '*.md' # every staged file in the change set must match (doc-only — no code, no config, no scripts)
-        then: allowed # match -> push straight to main
-        else: forbidden # any non-.md file in the same change set -> falls back to the base policy (branch + PR)
     merge_mode: auto # changed from manual 2026-11-28 per user decision: PRs into main merge on green evidence; the host protection of main is written by git:policy apply
     admin_bypass: true # team POLICY: may a repo admin bypass PR/protection for urgent changes? actual capability still depends on the GitHub user's role — the skill re-confirms at runtime
     require_pr_reviews: 0 # null | 0 | N — min approvals before merge to a protected branch (informational)
