@@ -29,7 +29,7 @@ import { useIdentity } from '@utils/auth';
  */
 const WORKSPACE_SUSPENDED_ID = '4527091f-47ff-44f8-a8d6-560122fb52de'; // QA Suspended Membership Fixture
 
-test.describe('BK-6: Workspace Switch API', { tag: ['@regression'] }, () => {
+test.describe('BK-6: Workspace Switch API', { tag: ['@high', '@regression'] }, () => {
   /**
    * ATC: BK-250
    *

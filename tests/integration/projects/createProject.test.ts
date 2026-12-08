@@ -13,7 +13,7 @@ import { WORKSPACE_NOT_MEMBER_ID } from '@data/constants';
 import { test } from '@TestFixture';
 import { useIdentity } from '@utils/auth';
 
-test.describe('BK-499: Project creation capability gate', { tag: ['@regression'] }, () => {
+test.describe('BK-499: Project creation capability gate', { tag: ['@high', '@regression'] }, () => {
   /**
    * ATC: BK-684
    *

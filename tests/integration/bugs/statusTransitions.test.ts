@@ -40,7 +40,7 @@ async function advanceTo(api: ApiFixture, bugId: string, target: 'in_progress' |
   }
 }
 
-test.describe('BK-264: Bug Status Transition API', { tag: ['@regression'] }, () => {
+test.describe('BK-264: Bug Status Transition API', { tag: ['@high', '@regression'] }, () => {
   /**
    * ATC: BK-479 (single test, not parametrized — the 3 Examples rows are a
    * sequential lifecycle chain on ONE bug, not independent partitions).

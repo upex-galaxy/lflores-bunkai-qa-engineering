@@ -10,7 +10,7 @@
 import { request as apiRequest } from '@playwright/test';
 import { config, expect, test } from '@TestFixture';
 
-test.describe('BK-166: User Session API', { tag: ['@regression'] }, () => {
+test.describe('BK-166: User Session API', { tag: ['@high', '@regression'] }, () => {
   /**
    * Validates that the auth token is automatically loaded from api-state.json
    * and can be used to make authenticated API calls.
