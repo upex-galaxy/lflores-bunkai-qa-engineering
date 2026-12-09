@@ -1,0 +1,6 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/b86f58ba-fbd3-4a1e-9462-38f76dcee2a6/assign
+✅ [BK-477] assignBugToEligibleMember - PASS (123ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/b86f58ba-fbd3-4a1e-9462-38f76dcee2a6/assign
+✅ [BK-483] reassignBugToDifferentMember - PASS (139ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/b86f58ba-fbd3-4a1e-9462-38f76dcee2a6
