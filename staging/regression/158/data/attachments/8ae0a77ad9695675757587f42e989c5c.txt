@@ -1,0 +1,6 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/11098688-5e26-4820-8fe0-db76dd4b0219/status
+✅ [BK-479] advanceStatusLegally - PASS (160ms)
+---- API NOK: 422 - https://staging-upexbunkai.vercel.app/api/v1/bugs/11098688-5e26-4820-8fe0-db76dd4b0219/status
+✅ [BK-482] rejectStatusBackwardOrSame - PASS (180ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/11098688-5e26-4820-8fe0-db76dd4b0219
