@@ -1,0 +1,523 @@
+{
+  "items": [
+    {
+      "id": "97b63baf-21d6-4704-8df5-16ce4dec5c67",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797567393295",
+        "run_id": null,
+        "status": "resolved",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "66996761-2408-4ff7-a67a-534f829038da",
+      "created_at": "2026-12-18T04:16:34.564436+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "48ec5734-897d-49fd-bb27-faf5f88b00f4",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797567393295",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "66996761-2408-4ff7-a67a-534f829038da",
+      "created_at": "2026-12-18T04:16:34.233599+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "117c9dcb-c7a9-4dd7-a0c9-f4a4d7cc8507",
+      "payload": {
+        "title": "BK-483 automated fixture bug - 1797567388516",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "76839a90-3bac-4f48-b11c-2a486a857ef4",
+      "created_at": "2026-12-18T04:16:29.49992+00:00",
+      "event_type": "bug.reassigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "a1d7dda2-7f38-4715-9084-7f17cfec02d2",
+      "payload": {
+        "title": "BK-484 automated fixture bug (reassign) - 1797567384108",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "f7a6d803-bc30-48b0-aca8-365293adee51",
+      "created_at": "2026-12-18T04:16:25.956184+00:00",
+      "event_type": "bug.reassigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "5b85eaa7-bf97-42e3-ad41-5c30b9885794",
+      "payload": {
+        "title": "BK-487 automated fixture bug (status) - 1797567382320",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "d013d175-4e86-4617-a170-c9c4e7992822",
+      "created_at": "2026-12-18T04:16:23.310755+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "62452d6b-9db6-459c-aa20-85730fa72544",
+      "payload": {
+        "title": "BK-477 automated fixture bug (owner) - 1797567376551",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": null
+      },
+      "read_at": null,
+      "entity_id": "6c5e3581-b6ad-4a1d-8eea-1ac779f43da4",
+      "created_at": "2026-12-18T04:16:17.271132+00:00",
+      "event_type": "bug.assigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "8b333b76-7c38-4a28-8117-e4b60fa8b5ba",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797494916847",
+        "run_id": null,
+        "status": "resolved",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "cc2c1442-b56a-4505-912f-4c80bc0fc33c",
+      "created_at": "2026-12-17T08:08:38.05503+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "59f92e9a-3449-4056-8946-d35f9df7d560",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797494916847",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "cc2c1442-b56a-4505-912f-4c80bc0fc33c",
+      "created_at": "2026-12-17T08:08:37.794428+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "467e428d-0581-4ceb-9a89-9c8dd6be39c1",
+      "payload": {
+        "title": "BK-477 automated fixture bug (owner) - 1797494916105",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": null
+      },
+      "read_at": null,
+      "entity_id": "d32d654d-107b-4c98-b8da-5f3bf2374b77",
+      "created_at": "2026-12-17T08:08:36.770411+00:00",
+      "event_type": "bug.assigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "d7e4c81a-7e3d-468a-9f8b-d264f538038a",
+      "payload": {
+        "title": "Test executed cov-1797494897211-yaRMfx",
+        "verdict": "passed",
+        "project_slug": "qa-defect-triage"
+      },
+      "read_at": null,
+      "entity_id": "bb871a9b-36f6-4743-8dab-4177c8a8af72",
+      "created_at": "2026-12-17T08:08:21.217708+00:00",
+      "event_type": "run.finished",
+      "entity_type": "run",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "760cf92a-32c3-45ff-998c-9deb61d5cc61",
+      "payload": {
+        "title": "Test executed cov-1797482090333-OvLRQD",
+        "verdict": "passed",
+        "project_slug": "qa-defect-triage"
+      },
+      "read_at": null,
+      "entity_id": "60c94311-50fb-40ec-bf7b-882d7fd1f811",
+      "created_at": "2026-12-17T04:34:53.380712+00:00",
+      "event_type": "run.finished",
+      "entity_type": "run",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "c3a0df23-fc52-40c3-a0f6-90a9b043c618",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797482007539",
+        "run_id": null,
+        "status": "resolved",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "1d256d83-15ad-4479-b4c2-927f3601846d",
+      "created_at": "2026-12-17T04:33:28.203791+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "fc690df3-f65b-4cbd-896f-7dcf972df969",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797482007539",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "1d256d83-15ad-4479-b4c2-927f3601846d",
+      "created_at": "2026-12-17T04:33:28.062477+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "d23d86d2-690c-4d43-9e5a-c35e8e168939",
+      "payload": {
+        "title": "BK-483 automated fixture bug - 1797482004962",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "83389a0f-6fde-4a23-a48f-cf43ec8056c6",
+      "created_at": "2026-12-17T04:33:25.473347+00:00",
+      "event_type": "bug.reassigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "094e1947-d82a-4310-a081-8abbc63c7902",
+      "payload": {
+        "title": "BK-484 automated fixture bug (reassign) - 1797482002608",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "d463a6dd-6309-4ec5-8dd0-3f428e56b393",
+      "created_at": "2026-12-17T04:33:23.511515+00:00",
+      "event_type": "bug.reassigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "117f97f1-691e-47d7-a69b-9fa7d4cb126d",
+      "payload": {
+        "title": "BK-487 automated fixture bug (status) - 1797482001868",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "1874bf29-cf2f-4ad0-b976-f732b4253cda",
+      "created_at": "2026-12-17T04:33:22.413468+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "cede24b2-b31b-4f3f-9ca3-b77d12fbf117",
+      "payload": {
+        "title": "BK-477 automated fixture bug (owner) - 1797481998610",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": null
+      },
+      "read_at": null,
+      "entity_id": "f89b8564-985a-4f85-a164-6d85b392209c",
+      "created_at": "2026-12-17T04:33:19.048746+00:00",
+      "event_type": "bug.assigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "f3966010-c501-49c3-9e72-d15986c7dd1c",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797426953188",
+        "run_id": null,
+        "status": "resolved",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "52ac11f9-fd5f-4200-9ff1-3a1d40fdca37",
+      "created_at": "2026-12-16T13:15:54.572544+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "2889e3b3-47d8-4f46-b50b-15dc17b71d02",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797426953188",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "52ac11f9-fd5f-4200-9ff1-3a1d40fdca37",
+      "created_at": "2026-12-16T13:15:54.24837+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "d103afcb-aa19-46a3-b68c-072f50c5d62a",
+      "payload": {
+        "title": "BK-477 automated fixture bug (owner) - 1797426952327",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": null
+      },
+      "read_at": null,
+      "entity_id": "04521085-ae8f-432c-a5d0-a994eecfb94c",
+      "created_at": "2026-12-16T13:15:53.10565+00:00",
+      "event_type": "bug.assigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "5fde1e0d-acb7-496c-8aa5-1107a7ffb321",
+      "payload": {
+        "title": "Test executed cov-1797426918725-rfXj92",
+        "verdict": "passed",
+        "project_slug": "qa-defect-triage"
+      },
+      "read_at": null,
+      "entity_id": "93dd503e-31ef-4f0b-abe7-e481de47badb",
+      "created_at": "2026-12-16T13:15:25.328388+00:00",
+      "event_type": "run.finished",
+      "entity_type": "run",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "2eb12dd5-634c-4cd6-b78e-02f8f8daa901",
+      "payload": {
+        "title": "Test executed cov-1797418687624-RkOrRP",
+        "verdict": "passed",
+        "project_slug": "qa-defect-triage"
+      },
+      "read_at": null,
+      "entity_id": "2c2de1e3-1c32-42ab-aa29-9753be6dc711",
+      "created_at": "2026-12-16T10:58:11.812892+00:00",
+      "event_type": "run.finished",
+      "entity_type": "run",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "c0878026-7144-4dda-a98c-9f31636b0acf",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797418592516",
+        "run_id": null,
+        "status": "resolved",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "a04244d2-a983-41c4-b424-9df8b40622ba",
+      "created_at": "2026-12-16T10:56:33.289745+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "2b9b60cf-71c1-4445-ac0d-f70f5c8dee7e",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797418592516",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "a04244d2-a983-41c4-b424-9df8b40622ba",
+      "created_at": "2026-12-16T10:56:33.114226+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "b508b41c-a156-4091-b346-381e31194b3a",
+      "payload": {
+        "title": "BK-483 automated fixture bug - 1797418589444",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "297a42d7-4cce-4f4c-b74f-110d2030f318",
+      "created_at": "2026-12-16T10:56:29.939956+00:00",
+      "event_type": "bug.reassigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "ccf62788-990f-4b11-b4f6-c70d4d6f89d7",
+      "payload": {
+        "title": "BK-484 automated fixture bug (reassign) - 1797418587290",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "3d0bfa3d-a75c-4c3c-88d5-a6fb3a19455b",
+      "created_at": "2026-12-16T10:56:28.214554+00:00",
+      "event_type": "bug.reassigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "17dbb062-75da-4ebe-a344-59e2ffc7e309",
+      "payload": {
+        "title": "BK-487 automated fixture bug (status) - 1797418586515",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "0f2a5d87-81b4-43fe-a1ba-b4ca3d9457f8",
+      "created_at": "2026-12-16T10:56:27.077512+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "dafe71a6-41df-40de-8e4d-152ecc603ff3",
+      "payload": {
+        "title": "BK-477 automated fixture bug (owner) - 1797418582937",
+        "run_id": null,
+        "project_slug": "qa-defect-triage",
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": null
+      },
+      "read_at": null,
+      "entity_id": "0be0e716-7521-46d6-8d22-12677699f163",
+      "created_at": "2026-12-16T10:56:23.395033+00:00",
+      "event_type": "bug.assigned",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "fff43e23-3bfd-4f30-bf7e-42bc4ab04f2f",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797369666964",
+        "run_id": null,
+        "status": "resolved",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "48537163-66a5-4f02-b05e-faf7cf6bb03f",
+      "created_at": "2026-12-15T21:21:08.15715+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    },
+    {
+      "id": "a2d256fb-aa7e-4fc1-b56f-6c20e7e69a7b",
+      "payload": {
+        "title": "BK-479 automated fixture bug - 1797369666964",
+        "run_id": null,
+        "status": "in_progress",
+        "project_slug": "qa-defect-triage",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "read_at": null,
+      "entity_id": "48537163-66a5-4f02-b05e-faf7cf6bb03f",
+      "created_at": "2026-12-15T21:21:07.889314+00:00",
+      "event_type": "bug.status_changed",
+      "entity_type": "bug",
+      "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+      "entity_available": true
+    }
+  ],
+  "unread_count": 523,
+  "next_cursor": "MjAyNi0xMi0xNVQyMToyMTowNy44ODkzMTQrMDA6MDB8YTJkMjU2ZmItYWE3ZS00ZmMxLWI1NmYtNmMyMGU3ZTY5YTdi"
+}
