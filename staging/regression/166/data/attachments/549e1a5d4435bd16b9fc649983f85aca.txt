@@ -1,0 +1,6 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/e3282c72-e283-461a-bec9-33e9a42f08af/assign
+✅ [BK-477] assignBugToEligibleMember - PASS (256ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/e3282c72-e283-461a-bec9-33e9a42f08af/status
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/activity
+✅ [BK-487] attributeActionToActualCaller - PASS (668ms)

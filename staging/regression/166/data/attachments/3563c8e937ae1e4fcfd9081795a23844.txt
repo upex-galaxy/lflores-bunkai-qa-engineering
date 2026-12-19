@@ -1,0 +1,12 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/ae9b8552-170e-44a6-b4f7-39a2dd1663c3/assign
+✅ [BK-477] assignBugToEligibleMember - PASS (254ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/ae9b8552-170e-44a6-b4f7-39a2dd1663c3/status
+✅ [BK-479] advanceStatusLegally - PASS (240ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/ae9b8552-170e-44a6-b4f7-39a2dd1663c3/status
+✅ [BK-479] advanceStatusLegally - PASS (263ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/ae9b8552-170e-44a6-b4f7-39a2dd1663c3/status
+✅ [BK-479] advanceStatusLegally - PASS (261ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/ae9b8552-170e-44a6-b4f7-39a2dd1663c3/assign
+✅ [BK-484] keepAssigneeAndStatusIndependent - PASS (245ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs/ae9b8552-170e-44a6-b4f7-39a2dd1663c3
