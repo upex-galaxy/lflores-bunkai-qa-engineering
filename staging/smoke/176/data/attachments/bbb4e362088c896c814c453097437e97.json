@@ -1,0 +1,55 @@
+{
+  "run": {
+    "id": "dddcbbf2-3886-4593-b85f-85a1e1865434",
+    "atcs": [
+      {
+        "id": "495c2e70-4baa-42a8-9594-06bf8b4f879a",
+        "steps": [
+          {
+            "id": "484a5efa-4cd2-45b8-9255-37bf3ceea785",
+            "note": null,
+            "status": "passed",
+            "content": "Seeded by BK-864 to fix the AC in a known coverage state",
+            "expected": null,
+            "position": 1,
+            "input_data": null,
+            "atc_step_id": "6f27b4df-e35e-4280-98ba-29ee375e13f1",
+            "executed_at": "2026-12-22T08:33:44.556022+00:00",
+            "evidence_url": null
+          }
+        ],
+        "atc_id": "0daad72a-988d-44a7-8848-b45af42a820f",
+        "status": "passed",
+        "position": 1,
+        "atc_title": "ATC executed cov-1797928421386-i06thi"
+      }
+    ],
+    "branch": null,
+    "commit": null,
+    "report": null,
+    "status": "passed",
+    "test_id": "c7711633-2bac-492c-8db7-1d9bf296dc7b",
+    "version": 1,
+    "replayed": false,
+    "atc_count": 1,
+    "module_id": "589e386c-4220-4dbd-9519-66cf19f40c75",
+    "created_at": "2026-12-22T08:33:44.556022+00:00",
+    "project_id": "0fe6b7ba-20ef-4486-a7e4-16c7572adee3",
+    "started_at": "2026-12-22T08:33:43.556022+00:00",
+    "step_count": 1,
+    "test_title": "Test executed cov-1797928421386-i06thi",
+    "updated_at": "2026-12-22T08:33:44.556022+00:00",
+    "finished_at": "2026-12-22T08:33:44.556022+00:00",
+    "module_name": "Defect Triage",
+    "abort_reason": null,
+    "pipeline_url": null,
+    "workspace_id": "18a65b3b-6f03-478a-93b3-b7a3ae518d40",
+    "evidence_urls": [],
+    "executor_mode": "agent",
+    "executor_name": "pat-1797928424097-8qjw5Z",
+    "pipeline_name": null,
+    "environment_id": "f47e2fa0-e830-4218-8c79-9113b262934d",
+    "environment_name": "sweep-env-1794482677515-r23t4K",
+    "executor_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5"
+  }
+}
