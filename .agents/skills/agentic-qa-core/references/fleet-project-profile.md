@@ -58,7 +58,7 @@ harness; `cli/lib/agent-compatibility-contracts.ts` keeps them in sync. The emit
 identity once per prompt and injects one line:
 
 ```
-AGENT IDENTITY: worktree=<name|primary> session=<label> harness=<claude-code|codex|opencode|pi>
+AGENT IDENTITY: worktree=<name|primary> session=<label> harness=<claude-code|codex|opencode|pi|copilot>
 ```
 
 When the gate passes, a second line names `/agent-orchestration` and the worker's channel; when it
@@ -149,7 +149,7 @@ report, never an `ask`.
 |---|---|---|---|
 | Nightly regression triage | daily, after CI | existing | read the latest run, classify failures into clusters, one worker per cluster, a GO / CAUTION / NO-GO verdict where the team reads it. WHAT: `/regression-testing` |
 | Hydrate the tracker cache and the coverage map | daily | existing | refresh the synced issue cache, regenerate the coverage map, publish the HTML |
-| Shift-left sweep | sprint start | existing | stories in the backlog with no shift-left label, one worker per story up to the cap. WHAT: `/shift-left-testing` |
+| Shift-left sweep | sprint start | existing | Stories in Shift-Left QA with no shift-left label, one worker per story up to the cap. WHAT: `/shift-left-testing` |
 | Artifact-status guard | weekly | existing | run the artifact-lifecycle verifier over the sprint's artifacts and produce a LIST; it touches nothing |
 
 A routine that selects Stories for testing runs the deploy check of

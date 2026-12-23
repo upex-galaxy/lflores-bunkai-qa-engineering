@@ -2,7 +2,7 @@
 name: xray-cli
 description: "Run Xray Cloud test management through the `bun xray` CLI. Use when creating or listing tests, executions, plans or sets; importing JUnit, Cucumber or Xray JSON results; updating run status or linking defects; backing up or restoring a project; syncing or verifying coverage traceability; authenticating to Xray. Not for documenting test cases or ROI (test-documentation)."
 license: MIT
-compatibility: [claude-code, copilot, cursor, codex, opencode, pi]
+compatibility: [claude-code, copilot, cursor, codex, opencode, pi, antigravity]
 allowed-tools: Bash(bun xray:*)
 complementary_categories: [tms]
 metadata:
@@ -84,6 +84,8 @@ bun xray exec add-tests --execution 1042389 --tests 1041000,1041001,1041002
 Pass a flag only to override the environment, for example when switching to another site
 mid-migration. With a populated `.env`, `bun xray auth login` with no arguments is enough.
 Login prints which source (env/flag/unset) each credential resolved from.
+
+Both `auth login` and `auth status` verify the Xray JWT `tenant` claim against the configured Jira site's `/_edge/tenant_info` `cloudId` (suffix match, because the Xray JWT `tenant` carries an instance prefix before the 36-char `cloudId`). A mismatch fails loud with exit code 1 so stale or wrong-site keys never report green and cause silent `total = 0` queries; an unreachable endpoint emits a non-fatal warning. When `~/.xray-cli/config.json` and `.agents/project.yaml` name different Jira sites, both commands warn with both URLs.
 
 ```bash
 bun xray auth login                                    # all creds from .env
@@ -657,7 +659,7 @@ order: step 0 exists because `auth login` overwrites the only on-disk copy of
 the source credentials.
 
 - Xray's GraphQL addresses by numeric `issueId`, which is re-assigned per Jira site; a project migration preserves the key, not the id. Use `--sync` for site to site moves so restore re-resolves ids by key. Auth config holds one site at a time, so re-run `auth login` to switch sites between export and restore, and confirm with `auth status`.
-- Xray API keys are per Xray instance. A client id/secret generated on site A does not authenticate against site B; create the destination pair in Jira > Apps > Xray > Global Settings > API Keys (Xray admin, secret shown once). `auth status` reports only the configured Jira URL, so it cannot tell which site the Xray keys resolve to: compare numeric `issueId` ranges instead (the runbook has a site-discriminator recipe).
+- Xray API keys are per Xray instance. A client id/secret generated on site A does not authenticate against site B; create the destination pair in Jira > Apps > Xray > Global Settings > API Keys (Xray admin, secret shown once). Both `auth login` and `auth status` verify the Xray JWT `tenant` claim against the configured site's `/_edge/tenant_info` `cloudId` and exit 1 on mismatch (the runbook also keeps a numeric `issueId` check for offline verification).
 - Installing Xray on the destination is not enough. Each project must also be configured (Miscellaneous, Test Coverage, Defect Mapping, Test Environments) and re-indexed, all manual UI work with no API. Until then `test list` prints a nonzero total with zero rows and `test get <KEY>` returns "Test not found", while `backup preflight` still passes. Restoring in that state makes `--sync` fall back to CREATE and duplicates the whole project.
 - A site move also breaks the repo's Jira custom-field catalogs. Field IDs are reassigned, and an old ID usually resolves to a different field on the new site, so a silent `200 OK` writes into the wrong place. Finish any cross-site migration with `/jira-administration instance-migration`.
 
