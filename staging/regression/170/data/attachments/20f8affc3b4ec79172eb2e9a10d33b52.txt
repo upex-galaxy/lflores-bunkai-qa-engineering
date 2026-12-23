@@ -1,0 +1,10 @@
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/modules/589e386c-4220-4dbd-9519-66cf19f40c75/user-stories
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/user-stories/0d4af747-c4be-42e2-a5ac-97c603d37076/acceptance-criteria
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tokens
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/activity
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/projects/0fe6b7ba-20ef-4486-a7e4-16c7572adee3/traceability
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/tests/585bf62e-9152-4c8a-a28e-b9b0ac3e3ae9/runs
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/18a65b3b-6f03-478a-93b3-b7a3ae518d40
+✅ [BK-674] rejectPatMissingReadScopeOnGatedRoute - PASS (1045ms)
