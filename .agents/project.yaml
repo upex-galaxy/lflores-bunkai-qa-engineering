@@ -31,6 +31,11 @@ testing:
   default_env: staging # Default testing environment — must match a key under `environments:` (e.g. staging)
   tms_cli: bun xray # Test management CLI command (e.g. bun xray). Set to acli (== issue_tracker_cli) -> Modality jira-native, no Xray on Jira.
   tc_creation_stage: auto # When to create Test issues (see .agents/project.schema.yaml). Unset or unrecognized is treated as auto.
+  test_accounts:
+    inbox_domain: ambuusteln.resend.app
+    address_pattern: '<tag>@<inbox_domain>'
+    inbox_cli: resend
+    naming: '<project>-auto-<role>-<6hex>'
   browser:
     pair_mode: false # added 2026-11-07 from upstream 6b939c7; set false 2026-11-15 per user decision (dedicated sessions by default); see .agents/project.schema.yaml
 
@@ -41,6 +46,7 @@ qa:
   qa_artifact_label: QA-Artifact # Jira label carried by every QA process epic (Master Test Plan, Test Repository, Test Artifacts, Defect Management) so they're identifiable without hardcoding keys. Read by scripts/sync-jira-issues.ts (falls back to this same default if unset). See defect-management-doctrine.md Part 4.
   deferral:
     label: not-fully-tested # Jira label on a Story signed off with in-scope cases an external block left unobserved, until every deferred case PASSED. No spaces. See sprint-testing/references/shift-right-deferral.md.
+  critical_components: null
   # QA process epics — buckets that hold QA artifacts so they never pollute product epics/roadmap.
   # FOUR QA-process epics form the QA-governance cluster: Test Plans parent to `master_test_plan_epic`;
   # Test (TC) issues parent to `test_repository_epic`; Test Executions/Preconditions/Test Sets parent to
@@ -195,7 +201,7 @@ orchestration:
   orchestrator_cli: orca
 
 updater:
-  protected_paths: [scripts/api-login.test.ts] # extra synced files this project has hand-merged and wants the updater to stop overwriting (same semantics as the built-in watchlist)
+  protected_paths: [scripts/api-login.test.ts, .env.example] # extra synced files this project has hand-merged and wants the updater to stop overwriting (same semantics as the built-in watchlist)
   declined_denies: [] # upstream permissions.deny entries NOT to append to .claude/settings.json (e.g. ['Bash(env)']); see .agents/project.schema.yaml
   declined_hooks: [] # upstream hook commands NOT to append to .claude/settings.json; see .agents/project.schema.yaml
 

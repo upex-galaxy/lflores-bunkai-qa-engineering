@@ -627,6 +627,7 @@ export const CHANGED_DEFAULTS_EXEMPT: readonly string[] = [
   'board.*',
   'testing.browser.*',
   'qa.qa_epics.*',
+  'qa.critical_components',
 ];
 
 /** Whether a leaf sits under a `CHANGED_DEFAULTS_EXEMPT` pattern. */
@@ -665,6 +666,8 @@ export const IDENTITY_PATHS: readonly string[] = [
   'testing.default_env',
   'testing.tms_cli',
   'qa.qa_epics.*.key',
+  // The project's own critical components (agentic-qa-core/references/critical-components.md).
+  'qa.critical_components',
   'environments.*.*',
   // Which harnesses THIS repo runs on: the boilerplate checks every harness, a
   // project declares its own or leaves it null to detect (ADR-0012).
@@ -754,6 +757,7 @@ export const FILLED_ELSEWHERE: Readonly<Record<string, string>> = {
   'qa.qa_epics.test_repository_epic.key': 'discovered or created at runtime by the QA skills, then cached',
   'qa.qa_epics.test_artifacts_epic.key': 'discovered or created at runtime by the QA skills, then cached',
   'qa.qa_epics.defect_epic.key': 'discovered or created at runtime by the QA skills, then cached',
+  'qa.critical_components': 'proposed by project-discovery at onboarding and by project-context mode test-plan on each MTP run (agentic-qa-core/references/critical-components.md); null = not adopted',
   'git_strategy.branches.integration': 'the git-flow-master Strategy Setup questionnaire',
   'git_strategy.branches.ephemeral_pattern': 'the git-flow-master Strategy Setup questionnaire',
   'git_strategy.meta.created': 'stamped by the git-flow-master Strategy Setup questionnaire',
@@ -761,6 +765,7 @@ export const FILLED_ELSEWHERE: Readonly<Record<string, string>> = {
   'evidence.review.bot': 'by hand when the project adopts a review bot; null = none',
   'git_strategy.policy.merge_mode': 'the git-flow-master Strategy Setup questionnaire; null reads as auto',
   'testing.browser.pair_mode': 'asked once, the first time an agentic browser session starts (agentic-qa-core/references/browser-sessions.md, Agentic Pair Testing)',
+  'testing.test_accounts.inbox_domain': 'asked once, the first time a role account is needed (agentic-qa-core/references/test-accounts.md); null = the feature is off',
   'secrets.onepassword.vault': 'the secret-manager choice of `bun setup` (cli/lib/secret-providers.ts; null while secrets.provider is local)',
   'secrets.onepassword.account': 'the secret-manager choice of `bun setup` (optional: null = the 1Password CLI default account)',
   'harnesses': 'the agent selection of `bun setup` (`recordHarnessSelection` in cli/install.ts; null = detect from the files present, ADR-0012)',

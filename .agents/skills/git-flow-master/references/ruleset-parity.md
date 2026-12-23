@@ -118,7 +118,7 @@ Solo-main exception: `git:policy setup --preset continuous` offers the PR flow (
 
 The repo-settings patch writes `allow_auto_merge` only in the same call that sets `required_status_checks`. Auto-merge on a base that requires no check is the failure mode: `gh pr merge --auto` finds the PR immediately mergeable and merges it at once, red or not.
 
-Each required check carries an `integration_id`. `apply` reads it from the check runs on `branches.production`: the app id of the latest `edd/evidence` run posted by GitHub Actions (app slug `github-actions`), or of any GitHub Actions run when there is no such `edd/evidence` run. An `edd/evidence` run posted by another app is never used. With no GitHub Actions run at all, `apply` refuses and says why.
+Each required check carries an `integration_id`. By default, `.github/workflows/edd-judge.yml` posts `edd/evidence` with standard GitHub Actions (`GITHUB_TOKEN`), so `apply` binds `edd/evidence` (and every other required check) to the GitHub Actions app's `integration_id`, read from the check runs on `branches.production` (the latest run posted with app slug `github-actions`). With no GitHub Actions run at all, `apply` refuses and says why. Teams that opt into dedicated GitHub App anti-forgery hardening (`docs/workflows/edd-github-app-hardening.md`) configure `EDD_APP_ID` (and `EDD_APP_CLIENT_ID`): `apply`, `setup` and `verify --merge` read `EDD_APP_ID` from the environment variable first, else from the repository Actions variable of the same name (the code holds no id). With `EDD_APP_ID` set, only an `edd/evidence` run posted by that app counts, and `verify --merge` refuses a base whose required `edd/evidence` is bound to any other app. When hardening is enabled, the two repository variables go together (`EDD_APP_CLIENT_ID` configures the hardened judge workflow, `EDD_APP_ID` tells `git:policy` which app to expect); when exactly one of them is set, `verify` reports the drift `judge_app.variables` and the judge says so in its log and its check output.
 
 From the same check runs, `apply` also confirms that every required context has reported at least once. A required check that never reports blocks every merge, so when a context has no check run with its name, `apply` refuses before any write and lists the missing names.
 
@@ -130,7 +130,7 @@ From the same check runs, `apply` also confirms that every required context has 
 | `<branch>.required_checks` | required contexts and their `integration_id` against the contract |
 | `repo.allowed_merge_methods` | the repo's `allow_*_merge` flags against `decisions.feature_merge` |
 
-`verify --merge <base>` is the guard the PR flow calls before every merge. It allows `gh pr merge --auto` only where `<base>` requires `edd/evidence` with an `integration_id`, and the agent's own merge only where every contract check is green on the head. It reads the `merge_mode` of `<base>` from the contract on the default branch (`origin/HEAD`, else `origin/<production>`, else `origin/<base>`), where the evidence verifier reads it: `manual` always exits 1, and `human-approves` also needs an approval of the last push or of the head commit. An unreachable host fails it too, because a missing answer must not enable a merge.
+`verify --merge <base>` is the guard the PR flow calls before every merge. It allows `gh pr merge --auto` only where `<base>` requires `edd/evidence` with an `integration_id` (standard GitHub Actions by default, or the opt-in GitHub App when `EDD_APP_ID` is configured), and the agent's own merge only where every contract check is green on the head. It reads the `merge_mode` of `<base>` from the contract on the default branch (`origin/HEAD`, else `origin/<production>`, else `origin/<base>`), where the evidence verifier reads it: `manual` always exits 1, and `human-approves` also needs an approval of the last push or of the head commit. An unreachable host fails it too, because a missing answer must not enable a merge.
 
 ### 2d. Migrating an existing repo
 
@@ -156,7 +156,7 @@ A rewrite to `evidence` needs the evidence gate, `bun run edd`: its script file 
 
 Organisation-level rulesets: org-level rulesets may be unavailable on the repo's plan (`GET /orgs/{org}/rulesets` answers `403` there), so the unit of configuration here is the repository. A team that later gets org rulesets should treat this tool as the per-repo layer beneath them.
 
-Classic branch protection: `verify` reads it, because a `404` on `branches/{b}/protection` means "not configured through that mechanism", never "unprotected". `apply` does not write it, because mixing both mechanisms on one branch produces a union nobody can reason about.
+Classic branch protection: `verify` reads it, because a `404` on `branches/{b}/protection` means "not configured through that mechanism", never "unprotected". `apply` does not write it, because mixing both mechanisms on one branch produces a union nobody can reason about. Where classic protection is configured, `verify` compares its `enforce_admins` with `policy.admin_bypass` as `<branch>.enforce_admins` (`enforce_admins: false` is the admin bypass), so a classic-only repo can accept that divergence like any other field.
 
 
 ## 4. The loosening guard

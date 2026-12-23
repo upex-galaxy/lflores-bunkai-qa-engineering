@@ -24,6 +24,7 @@ import pc from 'picocolors';
 import { checkAgentCompatibility, repairAgentSurfaces, SHADOWING_COMMANDS_BACKUP_DIR, SKILLS_ALIAS_DEFERRED_MARKER } from './lib/agent-compatibility.ts';
 import { applyInsertions, changedDefaults, describeChangedDefault, isMaintainerCopy, isSchemaOwner, planInsertions, projectDelta, SCHEMA_FILE, SCHEMA_SOURCE } from './lib/agents-schema.ts';
 import { BOILERPLATE_TEST_PATHS, BOILERPLATE_TEST_PATTERNS } from './lib/boilerplate-only.ts';
+import { applyEddWorkflowPlan, EDD_WORKFLOW_FILES, eddWorkflowFindings, planEddWorkflowRefresh, readEddWorkflowVersions } from './lib/edd-workflow-versions.ts';
 import { declaredHarnesses, isUnderAny, unusedHarnessPaths } from './lib/harness-selection.ts';
 import * as tui from './lib/tui';
 import { startUpdaterUi } from './lib/ui/updater-run.ts';
@@ -194,7 +195,11 @@ const ENV_SCHEMA_FILES = ['.env.schema', '.env.core.schema'];
 const CODEX_FRAMEWORK_FILES = ['hooks.json'];
 const PI_ADAPTER_FILES = ['agentic-qa.js'];
 const PI_CONFIG_FILES = ['mcp.json'];
-export const EDD_WORKFLOW_FILES = ['evidence.yml', 'evidence-push.yml', 'edd-promotion.yml'];
+const ANTIGRAVITY_ADAPTER_FILES = ['hooks.json'];
+const ANTIGRAVITY_CONFIG_FILES = ['mcp_config.json'];
+const COPILOT_ADAPTER_FILES = ['agentic-qa.json'];
+const COPILOT_CONFIG_FILES = ['mcp.json'];
+export { EDD_WORKFLOW_FILES };
 const CLAUDE_ROOT_CONFIG_FILES = ['settings.json'];
 // The framework helpers under `tests/utils/`: pure logic every project runs as
 // is (outcome classes, the known-defect marker, the Xray JSON body) plus their
@@ -233,9 +238,10 @@ const SKILLS_CANONICAL_DIR = '.agents/skills';
 
 // Generated surfaces: the sync never delivers, overwrites, or reports these, and
 // the afterApply hooks rebuild them from their sources on every run.
-//  - CLAUDE.md: the one-line `@AGENTS.md` shim (written by the cross-harness
-//    migration for legacy repos, by the scaffold for fresh ones). Its source is
-//    AGENTS.md, which IS on the watchlist.
+//  - CLAUDE.md: upstream ships none, because Claude Code reads AGENTS.md
+//    natively. A project's own CLAUDE.md is never delivered, overwritten or
+//    reported; the retired one-line `@AGENTS.md` shim is deleted by the compat
+//    repair (`removeRetiredClaudeShim`) after every sync.
 //  - .agents/skills/REGISTRY.md: built by `bun run skills:registry` from the
 //    repo's own installed skill set, including local community skills.
 // `.claude/skills` (alias) is gitignored and never in upstream, so it needs no
@@ -344,6 +350,16 @@ export const COMPONENTS: Component[] = [
   // Delivered once when missing, then project-owned (watchlist): a project that
   // declares Pi later has no other way to receive its registry.
   { name: 'pi-config', type: 'file-list', paths: ['.pi'], files: PI_CONFIG_FILES, bootstrapOnly: true },
+  // The Antigravity adapter alone, never `.agents` as a directory: skills,
+  // project.yaml and the rest of the folder are other components'. Its MCP
+  // registry follows the Pi one: delivered once when missing, then project-owned.
+  { name: 'antigravity-adapter', type: 'file-list', paths: ['.agents'], files: ANTIGRAVITY_ADAPTER_FILES },
+  { name: 'antigravity-config', type: 'file-list', paths: ['.agents'], files: ANTIGRAVITY_CONFIG_FILES, bootstrapOnly: true },
+  // The Copilot adapter alone, never `.github/hooks` as a directory: a project's
+  // own hook files and its workflows live beside it. The MCP registry follows
+  // the Pi one: delivered once when missing, then project-owned.
+  { name: 'copilot-adapter', type: 'file-list', paths: ['.github/hooks'], files: COPILOT_ADAPTER_FILES },
+  { name: 'copilot-config', type: 'file-list', paths: ['.github'], files: COPILOT_CONFIG_FILES, bootstrapOnly: true },
   { name: 'codex-config', type: 'directory', paths: ['.codex'], bootstrapOnly: true, frameworkFiles: CODEX_FRAMEWORK_FILES },
   // Delivered once when missing, then project-owned (watchlist). A file-list on
   // the `.claude` root: `.claude/commands` is the project's own (never synced),
@@ -495,10 +511,11 @@ PREFLIGHT CROSS-HARNESS (automatico, una sola vez, ANTES de sincronizar):
   \`bun run agents:compat\`.
 
 SUPERFICIES GENERADAS (nunca se sincronizan ni se reportan como drift):
-  CLAUDE.md (shim \`@AGENTS.md\`), .claude/skills (alias a .agents/skills),
-  .agents/skills/REGISTRY.md y kata-manifest.json. Tras cada sync se regeneran
-  con la misma logica de \`bun run agents:compat\`, \`skills:registry\` y
-  \`kata:manifest\`.
+ .claude/skills (alias a .agents/skills), .agents/skills/REGISTRY.md y
+  kata-manifest.json. Tras cada sync se regeneran con la misma logica de
+  \`bun run agents:compat\`, \`skills:registry\` y \`kata:manifest\`. CLAUDE.md
+  ya no se genera: Claude Code lee AGENTS.md de forma nativa, y el sync borra
+  el shim \`@AGENTS.md\` sin cambios (un CLAUDE.md propio no se toca).
 
 REPORTE DE PARIDAD (al final de cada corrida, incluido --dry-run):
   Una tabla "Estado por superficie" (una fila por superficie: instrucciones y
@@ -513,7 +530,7 @@ REPORTE DE PARIDAD (al final de cada corrida, incluido --dry-run):
   sugiere "merge", nunca un reemplazo, y una fila "merge" siempre dice que
   portar (lo que upstream agrego) y que conservar (lo que solo tiene el
   proyecto). Los archivos protegidos (AGENTS.md, .agents/project.yaml,
-  .mcp.json, opencode.jsonc, .codex/config.toml, .pi/mcp.json, .claude/settings.json,
+  .mcp.json, opencode.jsonc, .codex/config.toml, .pi/mcp.json, .agents/mcp_config.json, .github/mcp.json, .claude/settings.json,
   .husky/pre-commit, .husky/pre-push, .husky/commit-msg, allurerc.mjs, playwright.config.ts, las
   bases KATA de tests/components/, los workflows de CI, …) nunca se
   sobrescriben: solo aparecen en ese reporte. .claude/settings.json, .codex/ y
@@ -532,6 +549,13 @@ REPORTE DE PARIDAD (al final de cada corrida, incluido --dry-run):
   estructura: fila "informational" cuando upstream agrego claves, ninguna fila
   por valores distintos. Las claves de package.json que se mantienen locales
   ganan una fila cada una.
+  Los workflows de EDD (.github/workflows: ${EDD_WORKFLOW_FILES.join(', ')})
+  se actualizan solos cuando la copia del proyecto es una version upstream sin
+  editar (lista en cli/lib/edd-workflow-versions.json); uno que falta se
+  entrega; uno editado se conserva con una fila que dice como tomar upstream;
+  una ruta en updater.protected_paths nunca se toca. El environment
+  edd-judge, las variables y el secreto de la GitHub App del juez son del
+  proyecto: bun sync no toca la configuracion de GitHub (ver INSTALLER.md).
   Una corrida que no aplica nada deja el arbol byte-identico (el lock no se
   reescribe solo para cambiar la fecha). Un abort (arbol sucio, lock corrupto,
   clone fallido, migracion o self-update rechazados) termina en "Abortado." y
@@ -742,8 +766,9 @@ interface RunFacts {
   /** Rows about the instruction sections: the `agent-project.md` stub delivery and a pre-split AGENTS.md. */
   instructionRows: InstructionRowInput[]
   parity: { findings: ParityFinding[], report: ParityReport } | null
+  eddWorkflows: Omit<ParityFinding, 'id'>[]
 }
-const runFacts: RunFacts = { compat: null, envNewKeys: [], migration: null, migrationPlanned: false, aliasDeferred: false, shadowingCommandsMoved: [], gates: [], gatesSkippedReason: null, promptKept: false, pbiCache: null, allowListAdded: [], denyListAdded: [], denyListDeclined: [], hooksAdded: [], hooksDeclined: [], hooksSkipped: [], settingsDuplicatesFolded: [], doctrineDebt: null, instructionRows: [], parity: null };
+const runFacts: RunFacts = { compat: null, envNewKeys: [], migration: null, migrationPlanned: false, aliasDeferred: false, shadowingCommandsMoved: [], gates: [], gatesSkippedReason: null, promptKept: false, pbiCache: null, allowListAdded: [], denyListAdded: [], denyListDeclined: [], hooksAdded: [], hooksDeclined: [], hooksSkipped: [], settingsDuplicatesFolded: [], doctrineDebt: null, instructionRows: [], parity: null, eddWorkflows: [] };
 
 // --- ENV-VAR DRIFT DETECTION (afterApply hook) ---
 //
@@ -1018,6 +1043,9 @@ export function makeAgentCompatibilityHook(
     runFacts.compat = repair.check;
     runFacts.aliasDeferred = repair.aliasDeferred;
     runFacts.shadowingCommandsMoved = repair.shadowingCommandsMoved;
+    if (repair.removedClaudeShim) {
+      sink.step('CLAUDE.md (el shim `@AGENTS.md`) borrado: Claude Code lee AGENTS.md de forma nativa desde la v2.1.277.');
+    }
     for (const moved of repair.shadowingCommandsMoved) {
       sink.warn(`${moved} tenía el nombre de una skill y la ocultaba: movido a ${SHADOWING_COMMANDS_BACKUP_DIR}/${moved}.`);
     }
@@ -1333,12 +1361,57 @@ export function eddWorkflowsDelivered(summary: Pick<RunSummary, 'applied'>): str
   return summary.applied.map(a => a.entry.path).filter(p => wanted.has(p));
 }
 
-function makeEddWorkflowsHook(sink: ReportSink): (summary: RunSummary) => Promise<void> {
+function makeEddWorkflowsHook(sink: ReportSink, dryRun: boolean, watchlist: readonly ProtectedWatchEntry[]): (summary: RunSummary) => Promise<void> {
   return async (summary: RunSummary): Promise<void> => {
-    for (const p of eddWorkflowsDelivered(summary)) {
-      sink.step(`EDD: delivered ${p} because it was missing; bun sync never overwrites it once it exists.`);
+    const root = process.cwd();
+    const plan = planEddWorkflowRefresh({
+      root,
+      upstreamDir: UPSTREAM_DIR,
+      files: EDD_WORKFLOW_FILES,
+      protectedPaths: watchlist.map(e => e.path),
+      versions: readEddWorkflowVersions(UPSTREAM_DIR),
+    });
+    if (!dryRun) { applyEddWorkflowPlan(plan, root, UPSTREAM_DIR); }
+    const prefix = dryRun ? '[dry-run] ' : '';
+    const delivered = [...new Set([...eddWorkflowsDelivered(summary), ...plan.filter(e => e.action === 'missing').map(e => e.path)])];
+    for (const p of delivered) {
+      sink.step(`${prefix}EDD: ${p} ${dryRun ? 'would be delivered' : 'delivered'} because it was missing.`);
     }
+    for (const e of plan.filter(entry => entry.action === 'refresh')) {
+      sink.step(`${prefix}EDD: ${e.path} ${dryRun ? 'would be refreshed' : 'refreshed'} to upstream (the copy was an unedited upstream version).`);
+    }
+    for (const e of plan.filter(entry => entry.action === 'edited')) {
+      sink.warn(`EDD: ${e.path} has local edits: kept; see its row in the parity report.`);
+    }
+    runFacts.eddWorkflows = eddWorkflowFindings(plan, delivered, root, UPSTREAM_DIR);
   };
+}
+
+export interface EddContractRun { status: number | null, output: string, error?: string }
+
+export function runEddContract(cwd: string): EddContractRun {
+  const res = spawnSync('bun', ['scripts/edd.ts', 'contract'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 60_000 });
+  const output = `${res.stdout ?? ''}${res.stderr ?? ''}`.trim();
+  if (res.error) {
+    const code = (res.error as NodeJS.ErrnoException).code;
+    return { status: res.status, output, error: code === 'ETIMEDOUT' ? 'timed out after 60s' : res.error.message };
+  }
+  if (res.status === null) { return { status: null, output, error: `killed by ${res.signal ?? 'a signal'}` }; }
+  return { status: res.status, output };
+}
+
+export function reportEddContract(cwd: string, sink: ReportSink, run: (cwd: string) => EddContractRun = runEddContract): void {
+  if (!fs.existsSync(path.join(cwd, 'scripts', 'edd.ts')) || !fs.existsSync(path.join(cwd, SCHEMA_SOURCE))) { return; }
+  const result = run(cwd);
+  if (result.error !== undefined || result.status === null) {
+    sink.warn(`Could not run the EDD contract check (${result.error ?? 'no exit status'}), so the synced EDD loader was not tried against your \`${SCHEMA_SOURCE}\`.`);
+    sink.step('Run `bun run edd contract` yourself once the sync is done.');
+    return;
+  }
+  if (result.status === 0) { return; }
+  sink.warn(`The synced EDD loader rejects your \`${SCHEMA_SOURCE}\`: every \`bun run edd\` command, EDD Run and the CI judge, and the pre-push gate where the policy runs one, fail until you fix it.`);
+  sink.step(`  ${result.output.split('\n')[0] || `bun scripts/edd.ts contract exited ${result.status}`}`);
+  sink.step('Edit the project\'s own `evidence:` block (the updater never rewrites it), then run `bun run edd contract`. The loader reads origin/<production> in CI, so the fix counts once it is pushed.');
 }
 
 /** Run several afterApply hooks in sequence (each isolated; one failure warns, never aborts). */
@@ -1435,7 +1508,7 @@ async function resolveSkillFilter(skills: string[]): Promise<Component[]> {
 // is synced to consumers: renaming it would orphan every existing marker.
 
 const PROTECTED_WATCHLIST: ProtectedWatchEntry[] = [
-  { path: 'AGENTS.md', reason: 'per-project AI memory (identity, env URLs, custom rules); CLAUDE.md is only a generated shim onto it', markerPath: '.template/claude-md.upstream.sha' },
+  { path: 'AGENTS.md', reason: 'per-project AI memory (identity, env URLs, custom rules), read natively by every harness, Claude Code included', markerPath: '.template/claude-md.upstream.sha' },
   { path: 'allurerc.mjs', reason: 'report name + dashboard layout adapted per project' },
   { path: 'playwright.config.ts', reason: 'projects, timeouts and reporters adapted per stack' },
   { path: 'config/variables.ts', reason: 'environment/variable map adapted per project. The instance resolver and the TMS/browser/reporting blocks moved to the synced `config/variables.core.ts`, because an adapted copy used to stop receiving resolver fixes for the host the Jira-Direct provider writes results onto.' },
@@ -1478,6 +1551,8 @@ const PROTECTED_WATCHLIST: ProtectedWatchEntry[] = [
   { path: 'opencode.jsonc', reason: 'OpenCode MCP registry (paired with .mcp.json)' },
   { path: '.codex/config.toml', reason: 'Codex MCP registry (paired with .mcp.json / opencode.jsonc; `agents:compat:check` enforces parity across the hosts)' },
   { path: '.pi/mcp.json', reason: 'Pi MCP registry (paired with .mcp.json; `agents:compat:check` enforces parity across the hosts)' },
+  { path: '.agents/mcp_config.json', reason: 'Antigravity MCP registry (paired with .mcp.json; `agents:compat:check` enforces parity across the hosts)' },
+  { path: '.github/mcp.json', reason: 'Copilot CLI MCP registry (paired with .mcp.json; `agents:compat:check` enforces parity across the hosts)' },
   { path: '.claude/settings.json', reason: 'project permissions and hook wiring; never overwritten' },
   // Synced component (`husky`) files that carry the project's own gates. Before
   // 8.2 every run force-applied upstream's copy over a committed merge and
@@ -1527,8 +1602,8 @@ export function resolveProtectedWatchlist(cwd: string, warn: (message: string) =
 //  - `.agents/skills/REGISTRY.md`, `kata-manifest.json`, `bun.lock` are
 //    generated artefacts; upstream's copy carries no information for a
 //    downstream repo. Regenerate, never merge.
-//  - `CLAUDE.md` is generated too (see GENERATED_PATHS): its only legitimate
-//    content is `@AGENTS.md`, so "drift" there is a defect, not a merge.
+//  - `CLAUDE.md` is never synced (see GENERATED_PATHS): upstream has none, and
+//    a project's own file is its business.
 //  - `README.md` is rewritten wholesale per project; an advisory would be noise.
 
 // --- INSTRUCTION SECTIONS (afterApply hook) ---
@@ -1832,6 +1907,7 @@ function makeParityHook(sink: ReportSink, priorLockSha: string, dryRun: boolean,
       gates: runFacts.gates,
       pbiCache: runFacts.pbiCache,
       shadowingCommandsMoved: runFacts.shadowingCommandsMoved,
+      eddWorkflows: runFacts.eddWorkflows,
     });
     const report = renderParityReport(findings, {
       templateRepo: TEMPLATE_REPO,
@@ -1977,7 +2053,7 @@ function runHarnessMigration(sink: ReportSink, dryRun: boolean): HarnessMigratio
     // end-of-run report and the alias deferral, so it must know what happened.
     process.env[HARNESS_MIGRATION_RESULT_ENV] = JSON.stringify(result);
     if (result.promotedInstructions) {
-      sink.step('AGENTS.md creado desde CLAUDE.md; CLAUDE.md ahora es el shim `@AGENTS.md`.');
+      sink.step('AGENTS.md creado desde CLAUDE.md; CLAUDE.md borrado (Claude Code lee AGENTS.md de forma nativa).');
     }
     if (result.movedSkills.length > 0) {
       sink.step(`${result.movedSkills.length} skill(s) movidas a ${SKILLS_CANONICAL_DIR}/: ${result.movedSkills.join(', ')}`);
@@ -2421,8 +2497,8 @@ async function main(): Promise<void> {
     holdTestSiblingsOf: watchlist.map(e => e.path),
     // Files inside a synced component that must NEVER be delivered or
     // overwritten by the sync: the generated surfaces (see GENERATED_PATHS).
-    // CLAUDE.md is the shim the migration / scaffold writes, REGISTRY.md is
-    // rebuilt by makeSkillsRegistryHook.
+    // CLAUDE.md is the project's own when it has one, REGISTRY.md is rebuilt
+    // by makeSkillsRegistryHook.
     //
     // `scripts/api-login.ts` left this list when the api-login split landed:
     // the project-specific half now lives in `scripts/api-login.project.ts`
@@ -2492,6 +2568,7 @@ async function main(): Promise<void> {
             makeInstructionsHook(sink, true),
             // Read-only detection so the preview's table matches the real run's.
             makePbiCacheMigrationHook({ promptOutPath: path.join(process.cwd(), PBI_MIGRATION_PROMPT_PATH), dryRun: true }, sink, (fact) => { runFacts.pbiCache = fact; }),
+            makeEddWorkflowsHook(sink, true, watchlist),
             makeParityHook(sink, priorLockSha, true, watchlist),
           )
         : composeHooks(
@@ -2503,7 +2580,8 @@ async function main(): Promise<void> {
             // the sync must already resolve skills through `.claude/skills`.
             makeAgentCompatibilityHook(sink),
             makeKataManifestHook(sink),
-            makeEddWorkflowsHook(sink),
+            makeEddWorkflowsHook(sink, false, watchlist),
+            async () => reportEddContract(process.cwd(), sink),
             // Before the compat check reads settings.json? No: after. This merge
             // only ADDS allow and deny entries, which no compatibility contract
             // asserts on (the hook groups, which one does, merged first).

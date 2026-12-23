@@ -22,7 +22,7 @@ The goal of the handoff is that a PO, a dev lead and the later `/sprint-testing`
 | Current Story labels | Same synced read, labels list |
 | Modality | The session's `plan.md` §Inputs (`.session/shift-left-testing/<batch-id>/`, resolved in shift-left-testing Phase 0.1). Informational here, since the ATP write is field-first in both modalities |
 | TMS field map | `.agents/jira-fields.json`: `{{jira.acceptance_criteria}}`, `{{jira.acceptance_test_plan}}`, `{{jira.ai_effort}}` |
-| Workflow transitions | `.agents/jira-workflows.json`: `{{jira.transition.story.analyze}}`, `{{jira.transition.story.refined}}` |
+| Workflow transitions | `.agents/jira-workflows.json`: `{{jira.transition.story.refined}}` |
 | Tracking subtask | The `[QA] Shift-Left Review` subtask created in Phase 1 (`{{jira.status.subtask.active}}`; the subtask workflow names are `ACTIVE` and `Close`, not "In Progress" and "Done"). Step 5b closes it with `{{jira.transition.subtask.complete}}`. When the catalog has no subtask work type, Phase 1 skipped it, and Step 5b skips with a warning too |
 | Artifact lifecycle | `agentic-qa-core/references/artifact-lifecycle.md`: §1 (Story and subtask rows), §2 (assignee = self on the subtask at create), §4 (unmapped-status fallback), §5 (light stage verifier) |
 
@@ -66,11 +66,8 @@ Description section template:
 ### Clarified Business Rules
 {Any rule extracted from Phase 2 Story Quality Analysis that the original Story did not state explicitly.}
 
-### Critical Questions for PO
-{Numbered list — copy verbatim from shift-left-refinement.md §Critical Questions for PO.}
-
-### Technical Questions for Dev
-{Numbered list — copy verbatim from §Technical Questions for Dev.}
+### Open Questions for PO / Dev
+Tracked in the `## Open Questions` comment on this Story: {n open, m blocking}.
 
 > Full refinement (Phases 1-5, coverage outlines, risk + data feasibility) lives in the ATP — the `{{jira.acceptance_test_plan}}` field (Step 2; `/sprint-testing` Stage 1 later materializes it as the Test Plan issue).
 ```
@@ -82,6 +79,8 @@ Description section template:
 ```
 
 Read the current description first (from the synced `.md`), then append. Overwriting would destroy the PO's original text.
+
+The PO and Dev questions themselves are not copied here. They live, with their IDs and state, in the Story's single `## Open Questions` comment that Phase 2 keeps through `bun run jira:questions` (`./question-ledger.md` §2). On a re-refinement, replace this section's line with the current counts instead of appending a second dated section.
 
 ### Step 2: populate the ATP (field-first, both modalities)
 
@@ -173,11 +172,13 @@ Both labels are appended and never replaced. If the Story already carries an old
 
 > **Guardrail**: the Story never advances beyond `{{jira.status.story.ready_for_dev}}`. Sprint commitment and dev start belong to the PO and the dev lead.
 
-Read the current status, then transition along the shortest valid path to `ready_for_dev`:
+Read the current status, then transition along the shortest valid path to `ready_for_dev`.
+
+Before the `refined` leg, run `bun run jira:questions gate {STORY_KEY}` (`./question-ledger.md` §3). A FAIL leaves the Story at `{{jira.status.story.shift_left_qa}}` (do not apply `refined`); the handoff comment and the batch report list the blocking questions still open. A Story with no ledger passes.
 
 | Current status | Transitions to apply | Resolved IDs |
 |----------------|----------------------|--------------|
-| `{{jira.status.story.backlog}}` | `{{jira.transition.story.analyze}}` → `{{jira.transition.story.refined}}` | ids resolved from `.agents/jira-workflows.json` at run time, never hardcoded |
+| `{{jira.status.story.backlog}}` | SKIP transition + WARN user: not a shift-left candidate (`backlog-selection.md` §Step 1b) | the PO's story refinement moves it to `shift_left_qa`, never this skill |
 | `{{jira.status.story.shift_left_qa}}` | `{{jira.transition.story.refined}}` | id resolved from `.agents/jira-workflows.json` at run time, never hardcoded |
 | `{{jira.status.story.ready_for_dev}}` | (none — already there) | — |
 | any other non-terminal status past `{{jira.status.story.ready_for_dev}}` (per `.agents/jira-workflows.json`) | SKIP transition — log warning | refinement still lands; workflow untouched |
@@ -188,10 +189,10 @@ Pseudocode:
 ```
 [ISSUE_TRACKER_TOOL] read status: {STORY_KEY}    # trivial status-only lookup — acli search OK
 if status == backlog:
-    [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.analyze}}    # -> shift_left_qa
-    [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.refined}}   # -> ready_for_dev
+    log warning "Story still in Backlog: PO refinement pending; SKIP transition"
+    # Selection rejects it, so reaching this branch means the Story moved back mid-batch.
 elif status == shift_left_qa:
-    [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.refined}}   # -> ready_for_dev
+    if gate passes: [ISSUE_TRACKER_TOOL] Transition: {{jira.transition.story.refined}}   # -> ready_for_dev
 elif status == ready_for_dev:
     # noop — already at target
 elif status is past ready_for_dev (any later status in .agents/jira-workflows.json):
@@ -246,7 +247,7 @@ bun run jira:sync-issues get {STORY_KEY} --include-comments
 Run the light stage verifier template in `agentic-qa-core/references/artifact-lifecycle.md` §5. The stage-specific status lines are:
 
 ```
-[ ] Story at {{jira.status.story.ready_for_dev}} — via analyze -> refined, and STOPPED there
+[ ] Story at {{jira.status.story.ready_for_dev}} — via refined, and STOPPED there
     (a Story already past ready_for_dev keeps the refinement and skips the transition)
 [ ] `{{jira.ai_effort}}` set (or the `## AI Effort` fallback comment posted); a High value carries
     the size note in the handoff comment
@@ -270,7 +271,7 @@ Run the light stage verifier template in `agentic-qa-core/references/artifact-li
   "labels_added": ["shift-left-reviewed", "shift-left-2026-05-20"],
   "ai_effort": "low|medium|high",
   "split_proposed": false,
-  "transitions_applied": ["analyze", "refined"],
+  "transitions_applied": ["refined"],
   "final_status": "Ready For Dev",
   "trace_status": "ok|warning|fail",
   "warnings": [],

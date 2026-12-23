@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-12-07T21:46:42.984Z`
+> Generated: `2026-12-23T18:16:10.358Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-qa-core/references/skill-resolver.md`
 
@@ -8,7 +8,7 @@ This file is the per-session compact-rules cache for the Skill Resolver protocol
 The orchestrator copies one or more `## Skill: <slug>` blocks below into every subagent briefing under `## Project Standards (auto-resolved)`.
 Subagents trust those compact rules and only read the full SKILL.md when explicitly instructed.
 
-Skills indexed: 30
+Skills indexed: 32
 
 ---
 ## Skill: acli
@@ -195,17 +195,20 @@ Skills indexed: 30
 **Purpose**: Evidence-Driven Delivery doctrine: the agent commits, pushes and merges on its own once the project's required evidence passes.
 
 **Compact Rules**:
-- Start every change with `bun run edd plan`, before its first commit. It prints the depth, each agentic check the change needs with the command its tester runs and the folder its report goes in, and the next command to run. Run it again after the commit to get the real artifact folder.
-- Deliver on evidence: under `git_strategy.policy.direct_push_to_protected: evidence` (the declared solo-main exception), push without asking when the pre-push gate passes; under `merge_mode` `auto` or `human-approves`, merge on green: host auto-merge where the host requires the checks (the `forbidden` PR-flow default), the agent's own merge where it does not. The gate's verdict is the decision. A failed gate means no push and no question: fix forward and retry.
-- Only the gate writes the record (`bun run edd gate` before a push, `bun run edd verify --ci` in CI), and only `bun run edd attest` creates the evidence commit. Never write either by hand, never edit one after the fact.
+- Start every change with `bun run edd plan`, before its first commit. It prints the depth, each agentic check the change needs with the command CI runs for it, and the next command to run.
+- Deliver on evidence: under `git_strategy.policy.direct_push_to_protected: evidence` (the declared solo-main exception), push without asking when the pre-push gate passes, which it does only when the base contract requires no agentic check for the pushed range (otherwise open a pull request that auto-merges on green); the gate runs only the static checks the contract marks `pre-push` and never an agentic check; under `merge_mode` `auto` or `human-approves`, merge on green: host auto-merge where the host requires the checks (the `forbidden` PR-flow default), the agent's own merge where it does not. The gate's verdict is the decision. A failed gate means no push and no question: fix forward and retry.
+- Only the gate writes the record (`bun run edd gate` before a push, the judge in CI), and only `bun run edd attest` creates the evidence commit. Never write either by hand, never edit one after the fact.
 - Depth may be raised (`--depth`), never lowered, and no required check is skipped. A check that cannot run (environment down, tool missing) is reported and the delivery waits; lowering depth means editing the contract, which is a change like any other.
+- A changed test file that a `test-run` check routes (its `paths` match the file) asks for that test run instead of the app evidence its path would ask; any other file under app paths still needs that evidence, and a test file no `test-run` check routes keeps it too (`bun run edd doctor` warns; `references/gotchas.md`).
+- The contract has one of two shapes, read from its keys: core (`evidence.tests`, with optional `app` and `gate_paths`) asks each test whose `paths` the change touches at depth `standard` with a separate tester, and only the static checks for a change no test or app path covers; the depth preset (the older `agentic`, `depth` and `human` keys) works as before, with the same digest. Mixing the two is a contract error. `bun run edd plan` and `bun run edd doctor` name the shape and the extras it turns on (`references/contract.md`).
 - Run `local` checks (screenshots, test runs, app screens) on the localhost of the cloud session or VM where the branch lives. Work starts in a cloud session on its own branch whenever the harness allows it. When the harness cannot start one, do not start apps or heavy test runs on the person's own machine. Report the check as one that cannot run and hand it off to whoever launched the session, as a question with options, and the delivery waits.
 - At depth `standard` or deeper, the agentic verdict comes from a session other than the author: a subagent with fresh context or another session, under a label that differs from the author's `Session:` trailer. The label is self-declared, so this guards against honest mistakes, not against a dishonest agent. The author reading its own evidence is not a review.
-- A tester session follows `references/tester-recipe.md`: it runs each check as `bun run edd plan` prints it, attests `test-run` and `screenshots` checks with `bun run edd attest --tester <label> --verdict pass`, reports any other check kind to its launcher as one the tool cannot attest yet, and on any harness denial stops and reports it. It never stashes, restores old code, fakes CI events or writes evidence files.
+- CI evidence is the default: EDD Run executes the required agentic checks on the head and the judge posts `edd/evidence` using standard GitHub Actions (`GITHUB_TOKEN`). A signed evidence commit covers only the required checks CI cannot run yet (no `cmd`, a deployed environment) until they get a CI runner, and never a check CI can run. A tester session making one follows `references/review-recipe.md`: it runs each check as `bun run edd plan` prints it, attests `test-run` and `screenshots` checks with `bun run edd attest --tester <label> --verdict pass`, reports any other check kind to its launcher as one the tool cannot attest yet, and on any harness denial stops and reports it. It never stashes, restores old code, fakes CI events or writes evidence files.
+- The review is required by this skill, not by a status. Before merging a change at depth `standard` or deeper, and any change that edits the CI runner's files (the judge's `edd/evidence` output lists them and says `review: required`), a reviewer session other than the author reads the diff and the contract block and passes it; a finding is fixed or refuted before the merge. No commit status (`edd/review` or any other) gates the merge or the judge, because any account with push access can post one.
 - Before any merge, run `bun run git:policy verify --merge <base>`. Exit 0 names the merge: the host requires `edd/evidence`, so `gh pr merge --auto` is safe; or nothing on the host requires a check (the declared `evidence` solo-main exception, a stacked PR, an unprotected trunk) and every contract check is green on the PR head, so the agent merges now with `gh pr merge --<method> --match-head-commit <sha>` (the sha it read) and no `--auto`. Nobody on the host enforces those checks then: the agent does. Under `human-approves` that merge also waits for a person's approval of the head commit, and under `manual` a person merges whatever the host requires. Exit 1 with checks red or pending: wait through the watcher, fix, run it again.
 - Merge with a merge commit unless the repo declares another method in `git_strategy.decisions.feature_merge`. A squash folds the evidence commit into a message body and loses its signature.
 - Watch your own PR from the moment it opens until it merges, with the bundled watcher (`references/waiting.md`). It ends itself on MERGED or CLOSED after one last event; then confirm the merge commit is an ancestor of the base.
-- A change to the contract or gate (workflows, hooks, the evidence script, the contract, the policy) is delivered like any other change: it passes only with normal signed evidence from a separate tester session (at depth `standard` or deeper, `verdict_by` differing from the author's `Session:` trailer), bound to the diff by patch id, with no approval label or extra account. The CI verifier runs from the default branch and reads the contract and `allowed_signers` from the PR base commit when the default-branch contract protects that base branch, else from the default branch; `references/contract.md` and `references/record-and-signature.md` state the rules.
+- A change to the contract or gate (workflows, hooks, the evidence script, the contract, the policy) is delivered like any other change: it passes only with the CI evidence the judge posts for that head (plus, for the checks CI cannot run yet, signed evidence from a separate tester session, bound to the diff by patch id), with no approval label or extra account. The judge runs from the default branch and reads the contract and `allowed_signers` from the PR base commit when the default-branch contract protects that base branch, else from the default branch; `references/contract.md` and `references/record-and-signature.md` state the rules.
 - People hear from you two ways: the PR announcement posts on its own from the announcement template, wherever `notify.provider` in `.agents/project.yaml` points (`none` posts nothing); every other message to a person is a Slack draft the owner reviews and sends.
 - Ask a person only for the closed list in `references/human-gates.md`. Everything outside it is the agent's call.
 - No policy relaxes the git invariants: no force push, no `--no-verify`, no rewrite of pushed history, no remote branch deletion without confirmation.
@@ -309,7 +312,7 @@ Skills indexed: 30
 - Read the repo state (status, branches, diff, log, fetch, upstream, remotes) at the start of every invocation and report it before acting. A wrong guess about state is the most common git mistake.
 - Resolve the branching strategy from the `git_strategy:` block in `.agents/project.yaml` first, then layout heuristics, then by asking; never pick one silently. Persist the resolution back into that block, not into a separate file and not as policy prose in `AGENTS.md`. The yaml snippets in `references/` (per-strategy field rules, policy examples) are illustrations: a claim about THIS repo's strategy, branches or policy cites `.agents/project.yaml` (or `git:policy verify` output) read in the same turn.
 - When `git_strategy.meta.strategy_source` is `chosen`, the strategy is confirmed, whatever `project.project_name` holds, and there is no offer. Otherwise, when `git_strategy.strategy` is set but `project.project_name` is null, or `meta.strategy_source` is `inherited` (or absent) on a named project, the strategy came from the template and nobody chose it. Treat it as unconfirmed and offer Strategy Setup once per session. Never auto-run it, and on a "no" proceed under the inherited strategy.
-- Before any direct push to a protected branch, read `git_strategy.policy.direct_push_to_protected` in `.agents/project.yaml`. `evidence` (the declared solo-main exception) pushes without asking when the pre-push gate passes; a failed gate means no push and no question, so fix forward and retry. `allowed` is a standing authorization to push without asking and without a gate (asking anyway collapses it into `confirm`). `confirm` asks before every push, because the team chose it. `forbidden` never direct-pushes and routes through a PR. A missing or null value reads as `forbidden`. For a PR, `git_strategy.policy.merge_mode` decides: `auto` (missing or null reads as this) and `human-approves` merge on green after `bun run git:policy verify --merge` (host auto-merge where the host requires the checks, the agent's own merge where it does not), `manual` stops after opening.
+- Before any direct push to a protected branch, read `git_strategy.policy.direct_push_to_protected` in `.agents/project.yaml`. `evidence` (the declared solo-main exception) pushes without asking when the pre-push gate passes, which it does only when the base contract requires no agentic check for the pushed range; otherwise the change goes through a PR that auto-merges once `edd/evidence` is green. A failed gate means no push and no question, so fix forward and retry, or open the PR. `allowed` is a standing authorization to push without asking and without a gate (asking anyway collapses it into `confirm`). `confirm` asks before every push, because the team chose it. `forbidden` never direct-pushes and routes through a PR. A missing or null value reads as `forbidden`. For a PR, `git_strategy.policy.merge_mode` decides: `auto` (missing or null reads as this) and `human-approves` merge on green after `bun run git:policy verify --merge` (host auto-merge where the host requires the checks, the agent's own merge where it does not), `manual` stops after opening.
 - Never amend, rebase or otherwise rewrite a pushed commit (Critical Rule #6, an invariant: no authorization relaxes it). Fix forward with a new commit.
 - Force push, `--force-with-lease` and `--no-verify` are a human gate: ask the user, and never use one on a shared branch.
 - Never run a repo-wide discard (`git restore .`, `git checkout -- .`, `git reset --hard`, untargeted `git stash`, `git clean -f`): concurrent sessions may share this working tree. Discard only explicit paths this session modified, and when ownership is unclear, stop and ask.
@@ -332,6 +335,27 @@ Skills indexed: 30
 **Read full SKILL.md when**: opening or merging a PR, running Strategy Setup, resolving a specific conflict type, picking a base branch or branch prefix for an unfamiliar strategy, or setting up an isolated worktree.
 
 > Source: `.agents/skills/git-flow-master/SKILL.md` · phase: `implementation` · kind: `workflow` · extraction strategy: A
+
+---
+
+## Skill: harness-diagrammer-tool
+
+**Purpose**: Map how a repo's agent harness decides whether a change ships, with proof for every arrow.
+
+**Compact Rules**:
+- Run the scan through the bundled CLI only: `bun .agents/skills/harness-diagrammer-tool/scripts/cli.ts scan [--repo <dir>] [--rev <rev>] [--out <home>] [--include-inferred]`. It reads tracked blobs at a pinned commit through `git`, so the working tree, untracked files and `.env*` are never read.
+- Output goes to `~/.harness-map/<repo>/<revision>/` (`HARNESS_MAP_HOME` or `--out` moves the home). The CLI refuses a home inside the scanned checkout, because a scan must never change what it scans.
+- Show only arrows that resolve to pinned `path:lines` evidence. `cli.ts verify <graph.json> --repo <dir>` re-checks that. An arrow you cannot ground is a gap or an `inferred` link, never a visible claim.
+- Keep `inferred` links hidden unless the person asks. Never write `observed`: that status is reserved for run evidence, which the scan does not read.
+- Never add a repo-specific file name to the extractor. Discover it from the tree, and report a gap only for a harness the project declares and has no tracked file for.
+- Report a declared MCP server as disconnected unless a tracked skill or agent lists its tools. Declared is not called.
+- Say that a check blocks the merge only when a tracked file calls it required. GitHub holds the real setting, so keep the "not confirmed" note next to the claim.
+- Narrate from `graph.json` and `diagram.md` only. Quote `purpose`, `condition` and the evidence lines, and name every gap you leave out of the story.
+- Never copy GitDiagram prompts, artwork or code. This tool is an independent design that borrows only the idea of a reviewed graph with source links.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents/skills/harness-diagrammer-tool/SKILL.md` · phase: `unknown` · kind: `utility` · extraction strategy: A
 
 ---
 
@@ -371,6 +395,25 @@ Skills indexed: 30
 **Read full SKILL.md when**: building a briefing that must explain the methodology to a subagent, answering "why" questions about the ladder or the stages, or checking which invariant a proposed shortcut violates.
 
 > Source: `.agents/skills/iql-context/SKILL.md` · phase: `unknown` · kind: `context` · extraction strategy: A
+
+---
+
+## Skill: issue-attention
+
+**Purpose**: Issue attention on this repository's GitHub issues: tell the author the issue is being worked, link the PR, close it on merge, keep one s...
+
+**Compact Rules**:
+- Comment in English, mention the author as `@<login>`, keep it to one to three lines. The bodies are in `references/comment-templates.md`.
+- Redact every comment with `upstream-feedback.md` §3: no Jira keys, no hosts from `.agents/project.yaml`, nothing from `.env` or `.context/PBI/`, no customer data, no internal paths outside the repo, no session labels.
+- An issue carries exactly one `status:*` label. Every label change adds the new one and removes the old one in the same `gh issue edit`.
+- Post comments and labels without asking (owner decision above). Pushing and merging still follow `git_strategy` and `edd`; this skill never merges.
+- The PR body carries `Fixes #<n>`, one line per issue it closes.
+- A write is done only when `gh issue view` shows it (Critical Rule #16). The URL a command prints is a receipt, not proof.
+- While building or testing this skill, comment on and label no real issue. A dry run prints the commands instead.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents/skills/issue-attention/SKILL.md` · phase: `unknown` · kind: `workflow` · extraction strategy: A
 
 ---
 
@@ -478,14 +521,14 @@ Skills indexed: 30
 - One mode per run: `data`, `e2e` (synonym `features`), `api`, `test-plan`, `refresh-all`, `context-skill` or `coverage`. Load only that mode's reference, and open a second one only when `refresh-all` reaches it.
 - `context-skill` scaffolds a project-owned `<aspect>-context` for an aspect the shipped context map skills (`CONTEXT_MAP_SKILLS`) do not cover (`../agentic-qa-core/references/skill-scaffold.md` §3). It cites its sources and copies nothing from them. `refresh-all` never includes it. Its router row goes in the `## Project context skills` table of `.agents/instructions/agent-project.md` and its trigger phrases in that file's `triggers:`; `agent-skills-and-mcps.md` is the wrong place, because `bun sync` overwrites it.
 - `coverage` reads the maps, the KATA manifest and the TMS, and puts every behaviour in one bucket (`automated`, `manual-only`, `weak`, `uncovered`). `refresh-all` never includes it. It writes only `<<PRIMARY_ROOT>>/.session/project-context/coverage/` (companion files: this skill opts out of the session Phase 0) and edits no test and no map. The `weak` verdict and the risk level are agent judgments with one evidence line per row; the buckets, order and diff come from `bun run context:coverage classify`. Coverage Tech Stories are created only after a person approves the gap list, picked by weight (`mkd` deck for per-item choices, the question tool for one yes/no).
-- A map mode writes only its own skill's `references/<map>.html`. The legacy markdown files a project may hold (the skill's `legacy` list in `CONTEXT_MAP_SKILLS`, `cli/lib/context-maps.ts`) are read as input and are never deleted. Domain vocabulary and architecture come from the maps `project-discovery` generates (`bun run context:map business-domain-context` and `bun run context:map infra-context`), not from a `.context/` file. `test-plan` writes the `## Master Test Plan` section of the `QA Master Test Plan` Epic description in Jira (cached by the sync at `.context/PBI/qa-artifacts/master-test-plan.md`), never a local file.
+- A map mode writes only its own skill's `references/<map>.html`. The legacy markdown files a project may hold (the skill's `legacy` list in `CONTEXT_MAP_SKILLS`, `cli/lib/context-maps.ts`) are read as input and are never deleted. Domain vocabulary and architecture come from the maps `project-discovery` generates (`bun run context:map business-domain-context` and `bun run context:map infra-context`), not from a `.context/` file. `test-plan` writes the `## Master Test Plan` section of the `QA Master Test Plan` Epic description in Jira (cached by the sync at `.context/PBI/qa-artifacts/master-test-plan.md`), never a local file for the plan. Its one local write is the proposed `qa.critical_components` list in `.agents/project.yaml`, applied at once and flagged unsigned until a person signs it (`../agentic-qa-core/references/critical-components.md`).
 - When the user did not name a mode, ask. A generic "refresh the context" is not `refresh-all`.
 - `refresh-all` runs `data`, `e2e`, `api`, `test-plan` in that order, one at a time. Each reference's own validation and approval gate closes before the next one loads.
 - A missing artifact (or a placeholder map) is CREATE mode: write once the analysis completes. An existing artifact is UPDATE mode: generate a candidate (for a map, only its stale sections), show the diff summary and wait for explicit approval. Overwriting an existing artifact without that approval, or regenerating a whole generated map, loses work the maps' readers depend on.
 - Stop the run on a hard dependency failure or a rejected overwrite. A missing soft dependency is a Discovery Gap: record it and continue, as the selected reference defines.
 - Business facts come from sources. Read every source the selected reference requires; what stays unverified goes under the output's mandatory `## Discovery Gaps`, not into the body. In `coverage` the gap list is a recomputed session file, so the approval gate applies to the tracker write it proposes.
-- After a successful artifact write, add the pointer to `.agents/instructions/agent-project.md` when it is missing, and only there: `AGENTS.md` is boilerplate-owned and size-budgeted, and `CLAUDE.md` takes no operational prose. Placement follows `framework-development/references/instructions-doctrine.md` §4, then `bun run instructions:check`; any other instruction change is `/framework-development` mode `instructions`.
-- Mode from `$ARGUMENTS`: when its first token matches a mode in the Mode routing table, that token is the mode and the rest is forwarded to it unchanged (`/project-context data` on Claude Code, "project-context mode data" in prose on OpenCode and Codex, `/skill:project-context data` on Pi). No matching first token: ask which mode.
+- After a successful artifact write, add the pointer to `.agents/instructions/agent-project.md` when it is missing, and only there: `AGENTS.md` is boilerplate-owned and size-budgeted, and the repo has no `CLAUDE.md` (Claude Code reads `AGENTS.md` natively). Placement follows `framework-development/references/instructions-doctrine.md` §4, then `bun run instructions:check`; any other instruction change is `/framework-development` mode `instructions`.
+- Mode from `$ARGUMENTS`: when its first token matches a mode in the Mode routing table, that token is the mode and the rest is forwarded to it unchanged (`/project-context data` on Claude Code, "project-context mode data" in prose on OpenCode and Codex, `/skill:project-context data` on Pi, `/project-context data` on Copilot CLI). No matching first token: ask which mode.
 - Before a step that uses a declared capability (`metadata.requires_capabilities`: `db`, `api-schema`, `diagrams` for the maps' figures), run the point-of-use check in `agentic-qa-core/references/preflight-gate.md` §8. It resolves the capability by tool-name suffix; when no available tool provides it, stop and name the capability and how to enable it.
 
 **Read full SKILL.md when**: the requested mode is ambiguous, a `refresh-all` chain fails mid-sequence, or you need the selected reference's own analysis steps and validation gate.
@@ -500,7 +543,7 @@ Skills indexed: 30
 
 **Compact Rules**:
 - Run the four phases in order (Constitution, Architecture, Infrastructure, Specification), each gated on the previous. Show the output paths and wait for an explicit "Phase N complete" before continuing, because each phase builds on facts the human has just confirmed. Never auto-chain.
-- Discovery is read-only on the target repo. The write targets are `.context/project-config.md`, `.context/ADR/`, and the maps of `business-domain-context` and `infra-context` (their `references/<map>.html`), plus the Phase 1 `## Project Assessment (Phase 1)` block in `.agents/instructions/agent-project.md`. Nothing else. Modifying the boilerplate itself is `test-framework-adaptation`.
+- Discovery is read-only on the target repo. The write targets are `.context/project-config.md`, `.context/ADR/`, and the maps of `business-domain-context` and `infra-context` (their `references/<map>.html`), plus the Phase 1 `## Project Assessment (Phase 1)` block in `.agents/instructions/agent-project.md` and the first `qa.critical_components` list in `.agents/project.yaml` (Phase 2). Nothing else. Modifying the boilerplate itself is `test-framework-adaptation`.
 - You are the generator of those two maps, per `agentic-qa-core/references/business-context-maps.md` (anatomy §2, reading §3, CREATE/UPDATE §4, staleness §5). Map absent or placeholder: CREATE every section. Map generated: UPDATE only the stale sections (§5 staleness check), show a section-level diff and wait for approval. Never regenerate a whole generated map.
 - Read a project's old `.context/business/`, `.context/SRS/` and `.context/infrastructure/` markdown files (the `legacy` list of `business-domain-context` and `infra-context` in `CONTEXT_MAP_SKILLS`, `cli/lib/context-maps.ts`) as input when present. Cite them in `data-migrated-from` on the sections they seed, and leave them in place untouched.
 - Before drawing a figure, run the point-of-use check for capability `diagrams` (`agentic-qa-core/references/business-context-maps.md` §7). Figures are optional where a table says it better: the glossary is tables, the architecture overview usually earns a figure.
@@ -585,21 +628,22 @@ Skills indexed: 30
 
 ## Skill: shift-left-testing
 
-**Purpose**: Shift-left QA: refine acceptance criteria on a batch of backlog Stories before they enter a sprint.
+**Purpose**: Shift-left QA: refine acceptance criteria on a batch of PO-refined Stories (Shift-Left QA status) before they enter a sprint.
 
 **Compact Rules**:
 - ACs are the floor. Push past the happy path and surface the boundaries, exceptions, states and anomalies the Story is silent on.
 - 1:N is the default: a non-trivial AC implies several outlines (valid partition, each distinct invalid input, boundaries, states). One outline for an AC needs a written "trivially atomic" justification.
 - Tag each gap to a technique: ranges to BVA, status or lifecycle fields to State-Transition, two or more interacting conditions to Decision Table, three or more combinable factors to Pairwise.
 - A refined AC (Given/When/Then) is the business assertion; the outline (`Should <behavior> <condition>`) is its exploration. Keep them distinct.
-- Stories only, in Backlog, Shift-Left QA or Ready For Dev. Bugs are reactive and have no upstream ACs.
+- Stories only, in Shift-Left QA. Ready For Dev only to refresh a Story that already carries `shift-left-reviewed`. A Story in Backlog is never a candidate, in JQL or explicit-ID mode: the PO's story refinement (`/product-management` workflow D) is what moves it to Shift-Left QA, and this skill never fires that move. Bugs are reactive and have no upstream ACs.
 - The output is refined ACs, gap and ambiguity questions, the pre-sprint ATP in `{{jira.acceptance_test_plan}}` (outline names and a coverage estimate; no test code, no execution, no Test Plan item, which `/sprint-testing` Stage 1 creates from the field), the closed `[QA] Shift-Left Review` subtask and the batch report.
 - Each accepted Story gets a `[QA] Shift-Left Review` subtask: find or create it in Phase 1 with assignee = self (`create` lands it in `{{jira.status.subtask.active}}`), close it in Phase 3 with `{{jira.transition.subtask.complete}}` (to `{{jira.status.subtask.close}}`). Its status names are `ACTIVE` and `Close`. Long annotations go on the subtask to keep the Story clean. No subtask work type in `.agents/jira-workflows.json` means skip with a warning, never block.
 - Phase 2 is the heart of the skill: edge cases, ambiguities and gaps the Story leaves out. They reach PO and Dev as questions and as derived outlines.
 - On first QA pickup set `qa_assignee` to self, read before writing, never overwriting an existing owner (`defect-management-doctrine.md` Part 2).
-- On completion add the label `shift-left-reviewed` and transition Backlog to Shift-Left QA to Ready For Dev.
+- On completion add the label `shift-left-reviewed` and transition Shift-Left QA to Ready For Dev.
 - AI Effort is binding: in Phase 3 set `{{jira.ai_effort}}` (Low / Medium / High) on every refined Story with `references/ai-effort-checklist.md`. It sizes the whole item in an agentic workflow, implementing and verifying it, never a time or token forecast. `High` only warns: the handoff comment says the Story may need splitting, and it still moves to Ready For Dev. A PO may split and re-refine; the agent never splits or creates Stories. Whoever resolves a split may add one optional label (`split-accepted`, `split-edited`, `split-rejected`). With the field absent, write a structured `## AI Effort` comment, never block. DTU and QTU (`{{jira.development_token_usage}}`, `{{jira.quality_token_usage}}`) are written later by dev and QA, never here.
 - Each interview step has a path for runs with nobody at the keyboard (`## With nobody at the keyboard`): record the questions and continue.
+- A Story's PO/Dev questions are researched and, when decided, verified before anyone is asked, and every one is recorded in the Story's single `## Open Questions` comment through `bun run jira:questions`; a blocking question still open keeps the Story out of Ready For Dev (`references/question-ledger.md`). QA authors no product ruling: an unanswered product question escalates.
 
 **Read full SKILL.md when**: running the batch grooming pipeline, writing the per-Story `shift-left-refinement.md`, or handling the PO/Dev handoff.
 
@@ -694,6 +738,7 @@ Skills indexed: 30
 - Apply techniques by trigger: EP always; BVA on ranges and limits; State-Transition for stateful flows; Decision Table when 2+ conditions interact; Pairwise when 3+ combinable factors (log the reduction).
 - Same-behavior data variants become ONE parameterized `@atc` per partition, not N ATCs; split only when the action, outcome or state differs (doctrine §"Part 2.5"). Run the Test-Design Checklist before finalizing the plan.
 - Plan, Code, Review always run in order, even for a one-test regression, behind the TC source gate (also first on every resume). Only `Candidate` TCs are automated. In scope are the Tests at `candidate` whose `Verdict signed:` ROI comment has Jira `created` AND `updated` older than this run's start. Manual and recorded-Deferred Tests are listed out of scope. Stop and route to `/test-documentation` only on a named TC that is not a signed Candidate, a Test with no verdict, or zero signed Candidates. The run never signs, never waits for a signature, never creates a Test, never scores ROI and never fires a verdict transition. Signed ROI is a hard gate and never collapses.
+- A change that modifies an existing `@atc` method or a test that calls it updates the matching `test-specs/<scope>/automation-plan.md` in the same commit (scenarios, ATC registry, decisions, file paths), and `spec.md` or `atc/*.md` when the change alters what they state. When nothing in the plan changes, the commit body says so. Detail: `references/planning-playbook.md` §14.
 - A TC reaches `automated` (labels `+automated -automation-candidate`) only when its code is on the production branch (`git_strategy.branches.production`). A merge into an integration branch or a suite trunk is not `automated`. Canon: `agentic-qa-core/references/discovery-driven-doctrine.md` §6.
 - Fixtures: API-only uses `{ api }` (no browser), UI-only `{ ui }`, hybrid `{ test }`. An ATC never calls another ATC; a reusable chain goes in a Steps module. At most 2 positional params (3+ take an object param). Locators stay inline until 2+ uses. Imports go through aliases, never relative paths. Public methods fail fast; utilities fail silently (return null).
 - Check `kata-manifest.json` before adding a component or an ATC (the anti-duplication gate).
