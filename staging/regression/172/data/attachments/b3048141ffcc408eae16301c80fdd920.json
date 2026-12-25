@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "60cf0cce-7dc0-44be-90ed-8dd5bd3dde65",
+    "slug": "defect-triage/atc-61712ed4",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "f8ceba85-f4f3-4afc-8c5c-42cdb4757c69",
+        "content": "Verify the capability gate sampling fixture.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "gate-fixture-atc-1798173133974-d087OP",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "589e386c-4220-4dbd-9519-66cf19f40c75",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-25T04:32:14.20788+00:00",
+    "project_id": "0fe6b7ba-20ef-4486-a7e4-16c7572adee3",
+    "updated_at": "2026-12-25T04:32:14.20788+00:00",
+    "archived_at": null,
+    "user_story_id": "e1fe35ab-dfa3-4662-9a65-c308ace82325",
+    "acceptance_criterion_ids": [
+      "3d8bea9e-e6c4-4c71-8552-035a96947ca6"
+    ]
+  }
+}
