@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "c0aa7b5e-638e-41c5-8773-9faef417b62c",
+    "slug": "defect-triage/atc-58e85c85",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "93886234-5a5d-41a1-a9ee-54ec995dd70f",
+        "content": "Seeded by BK-864 to fix the AC in a known coverage state",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "ATC awaiting cov-1798272987137-mO0k0K",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "589e386c-4220-4dbd-9519-66cf19f40c75",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-26T08:16:29.538908+00:00",
+    "project_id": "0fe6b7ba-20ef-4486-a7e4-16c7572adee3",
+    "updated_at": "2026-12-26T08:16:29.538908+00:00",
+    "archived_at": null,
+    "user_story_id": "a0f6a4de-5a0c-4a0c-96ff-4fe9a2751e40",
+    "acceptance_criterion_ids": [
+      "f34969c2-975a-494e-b373-88f7b6633e5a"
+    ]
+  }
+}
