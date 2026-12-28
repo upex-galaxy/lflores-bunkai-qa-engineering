@@ -1,0 +1,24 @@
+{
+  "user": {
+    "id": "23673d9a-4aac-46eb-ba63-c9d58a245458",
+    "email": "bk264-viewer2@ambuusteln.resend.app"
+  },
+  "session": {
+    "access_token": "***",
+    "refresh_token": "***",
+    "expires_at": 1798453604,
+    "token_type": "[redacted]"
+  },
+  "pat": {
+    "token": "***",
+    "id": "63db0df3-5bb9-4e67-9d4e-63b2ae79ec22",
+    "name": "cli-signin",
+    "scopes": [
+      "atc:read",
+      "atc:write",
+      "run:execute"
+    ],
+    "expires_at": "2026-12-29T09:26:44.14+00:00"
+  },
+  "warning": "Store the PAT token now — it cannot be retrieved later."
+}
