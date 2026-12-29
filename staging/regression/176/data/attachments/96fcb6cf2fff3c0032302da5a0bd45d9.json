@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "forbidden",
+    "message": "Only a workspace owner or admin can change the repository URL.",
+    "details": {
+      "reason": "admin_required"
+    },
+    "request_id": "1b0de273-6290-49c8-8bb2-9709ec3b0593"
+  }
+}
