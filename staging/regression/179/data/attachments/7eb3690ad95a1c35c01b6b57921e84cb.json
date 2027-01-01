@@ -1,0 +1,619 @@
+{
+  "items": [
+    {
+      "id": "9a209816-129f-4d15-a07a-3eeae10a5006",
+      "entity_type": "test",
+      "action": "test.created",
+      "action_label": "created a Test",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "gate-fixture-test-1798780495782-pTaPFt",
+        "entity_id": "6cd8aef1-dec9-4e89-87b0-5b676b4a1104",
+        "href": "/projects/qa-defect-triage/tests/6cd8aef1-dec9-4e89-87b0-5b676b4a1104"
+      },
+      "payload": {
+        "title": "gate-fixture-test-1798780495782-pTaPFt"
+      },
+      "created_at": "2027-01-01T05:14:55.957269+00:00"
+    },
+    {
+      "id": "ca0c86dc-7449-4507-ab9f-3f755bbf0b8f",
+      "entity_type": "atc",
+      "action": "atc.created",
+      "action_label": "created an ATC",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "gate-fixture-atc-1798780495553-Wndmoi",
+        "entity_id": "0a6abc63-f862-4cb5-8a7a-442f7c3556b7",
+        "href": "/projects/qa-defect-triage/atcs/0a6abc63-f862-4cb5-8a7a-442f7c3556b7"
+      },
+      "payload": {
+        "title": "gate-fixture-atc-1798780495553-Wndmoi"
+      },
+      "created_at": "2027-01-01T05:14:55.723757+00:00"
+    },
+    {
+      "id": "0543fb43-c1cd-4b1a-889b-9aa50d876bbd",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "01a534db-0aa8-4d74-ab2f-9061fea3da77",
+        "href": "/projects/qa-defect-triage/bugs/01a534db-0aa8-4d74-ab2f-9061fea3da77"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:51.446071+00:00"
+    },
+    {
+      "id": "8f86bbcf-e505-4647-8c9c-4857f8e9b9c1",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "closed this defect",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "c414e8fc-3f5f-400a-b2c4-21cc72538b53",
+        "href": "/projects/qa-defect-triage/bugs/c414e8fc-3f5f-400a-b2c4-21cc72538b53"
+      },
+      "payload": {
+        "status": "closed",
+        "previous_status": "resolved",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:50.806022+00:00"
+    },
+    {
+      "id": "58729ebb-236e-4ba6-a2c0-02b315adfc37",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to resolved",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "c414e8fc-3f5f-400a-b2c4-21cc72538b53",
+        "href": "/projects/qa-defect-triage/bugs/c414e8fc-3f5f-400a-b2c4-21cc72538b53"
+      },
+      "payload": {
+        "status": "resolved",
+        "previous_status": "in_progress",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:50.700821+00:00"
+    },
+    {
+      "id": "04c498df-0067-458e-a269-600549b516f1",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "c414e8fc-3f5f-400a-b2c4-21cc72538b53",
+        "href": "/projects/qa-defect-triage/bugs/c414e8fc-3f5f-400a-b2c4-21cc72538b53"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:50.566765+00:00"
+    },
+    {
+      "id": "e94093bc-089a-467a-8249-8b673970441a",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "8ea93d6e-3781-4f3c-8fbb-a3379c5dc181",
+        "href": "/projects/qa-defect-triage/bugs/8ea93d6e-3781-4f3c-8fbb-a3379c5dc181"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:49.988095+00:00"
+    },
+    {
+      "id": "53248aae-1d33-4008-9cf2-cc1971f5b801",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to resolved",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "0432e04a-4df5-44ab-b03a-fc107363add1",
+        "href": "/projects/qa-defect-triage/bugs/0432e04a-4df5-44ab-b03a-fc107363add1"
+      },
+      "payload": {
+        "status": "resolved",
+        "previous_status": "in_progress",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:49.424634+00:00"
+    },
+    {
+      "id": "98c34095-1633-4258-9ef8-5511b1e0eede",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "0432e04a-4df5-44ab-b03a-fc107363add1",
+        "href": "/projects/qa-defect-triage/bugs/0432e04a-4df5-44ab-b03a-fc107363add1"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:49.294443+00:00"
+    },
+    {
+      "id": "81ff84ca-cef6-428f-9e1b-2061c8193883",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "e87970b0-8cd4-4792-b380-941f0193e991",
+        "href": "/projects/qa-defect-triage/bugs/e87970b0-8cd4-4792-b380-941f0193e991"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:48.657623+00:00"
+    },
+    {
+      "id": "0249b3bf-7762-418b-bfdb-9afbcef1ead1",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "closed this defect",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "a9cbe537-10e4-4ec4-95a3-03ace9238e2a",
+        "href": "/projects/qa-defect-triage/bugs/a9cbe537-10e4-4ec4-95a3-03ace9238e2a"
+      },
+      "payload": {
+        "status": "closed",
+        "previous_status": "resolved",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:47.139337+00:00"
+    },
+    {
+      "id": "89ad4547-44b4-466d-a439-e15959f9d99e",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to resolved",
+      "actor": {
+        "user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "email": "bk264-member2@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "a9cbe537-10e4-4ec4-95a3-03ace9238e2a",
+        "href": "/projects/qa-defect-triage/bugs/a9cbe537-10e4-4ec4-95a3-03ace9238e2a"
+      },
+      "payload": {
+        "status": "resolved",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:47.027592+00:00"
+    },
+    {
+      "id": "b9f478e2-e439-4c7c-8e33-2b1b3a0f8342",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "email": "bk264-member2@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "a9cbe537-10e4-4ec4-95a3-03ace9238e2a",
+        "href": "/projects/qa-defect-triage/bugs/a9cbe537-10e4-4ec4-95a3-03ace9238e2a"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:46.911128+00:00"
+    },
+    {
+      "id": "9255d798-4674-41c3-b4c7-be8717d93e93",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "a9cbe537-10e4-4ec4-95a3-03ace9238e2a",
+        "href": "/projects/qa-defect-triage/bugs/a9cbe537-10e4-4ec4-95a3-03ace9238e2a"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:46.779663+00:00"
+    },
+    {
+      "id": "7fbfdcab-0d6b-44c5-aaad-a84bf2fd1c76",
+      "entity_type": "bug",
+      "action": "bug.unassigned",
+      "action_label": "unassigned this defect",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "557e4065-9a0f-4282-9713-0b328b94bfc6",
+        "href": "/projects/qa-defect-triage/bugs/557e4065-9a0f-4282-9713-0b328b94bfc6"
+      },
+      "payload": {
+        "assignee_user_id": null,
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:45.322499+00:00"
+    },
+    {
+      "id": "55ceaabc-3b03-4fb3-8403-1d7da807dd77",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "557e4065-9a0f-4282-9713-0b328b94bfc6",
+        "href": "/projects/qa-defect-triage/bugs/557e4065-9a0f-4282-9713-0b328b94bfc6"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:45.175116+00:00"
+    },
+    {
+      "id": "c642d151-9484-4f33-a332-bceda8f414e5",
+      "entity_type": "bug",
+      "action": "bug.reassigned",
+      "action_label": "assigned this defect to luis-flores-qa@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "c0982d91-ba63-442f-975a-2ec5a4f18b33",
+        "href": "/projects/qa-defect-triage/bugs/c0982d91-ba63-442f-975a-2ec5a4f18b33"
+      },
+      "payload": {
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:44.683164+00:00"
+    },
+    {
+      "id": "0a55e6a6-af9e-44ed-b9e6-4b07c6bd97ca",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "c0982d91-ba63-442f-975a-2ec5a4f18b33",
+        "href": "/projects/qa-defect-triage/bugs/c0982d91-ba63-442f-975a-2ec5a4f18b33"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:44.56559+00:00"
+    },
+    {
+      "id": "449610ae-ed83-437c-afc5-74cd589ff8ed",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "a00226a9-547c-4e2a-b85a-12289af0af7e",
+        "href": "/projects/qa-defect-triage/bugs/a00226a9-547c-4e2a-b85a-12289af0af7e"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:43.658969+00:00"
+    },
+    {
+      "id": "32e1def3-06e4-4b4d-af11-144b14be2983",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "a00226a9-547c-4e2a-b85a-12289af0af7e",
+        "href": "/projects/qa-defect-triage/bugs/a00226a9-547c-4e2a-b85a-12289af0af7e"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:43.549662+00:00"
+    },
+    {
+      "id": "385177c3-6f02-4568-a4f1-40c246f0665c",
+      "entity_type": "bug",
+      "action": "bug.reassigned",
+      "action_label": "assigned this defect to luis-flores-qa@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "d9d1cf58-cde0-42e4-ab67-4ee9115f96c7",
+        "href": "/projects/qa-defect-triage/bugs/d9d1cf58-cde0-42e4-ab67-4ee9115f96c7"
+      },
+      "payload": {
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:43.077598+00:00"
+    },
+    {
+      "id": "d55ef908-946f-4bd0-8a15-7b001eea8d71",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "closed this defect",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "d9d1cf58-cde0-42e4-ab67-4ee9115f96c7",
+        "href": "/projects/qa-defect-triage/bugs/d9d1cf58-cde0-42e4-ab67-4ee9115f96c7"
+      },
+      "payload": {
+        "status": "closed",
+        "previous_status": "resolved",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:42.945929+00:00"
+    },
+    {
+      "id": "ae5dce95-dfdc-43d3-9433-8a7fdcfbf645",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to resolved",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "d9d1cf58-cde0-42e4-ab67-4ee9115f96c7",
+        "href": "/projects/qa-defect-triage/bugs/d9d1cf58-cde0-42e4-ab67-4ee9115f96c7"
+      },
+      "payload": {
+        "status": "resolved",
+        "previous_status": "in_progress",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:42.837442+00:00"
+    },
+    {
+      "id": "27ead3da-acb0-4815-86d8-491f0d2b6b6b",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "d9d1cf58-cde0-42e4-ab67-4ee9115f96c7",
+        "href": "/projects/qa-defect-triage/bugs/d9d1cf58-cde0-42e4-ab67-4ee9115f96c7"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:42.665208+00:00"
+    },
+    {
+      "id": "a43622db-12cf-4a01-adc7-814031407ff9",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "d9d1cf58-cde0-42e4-ab67-4ee9115f96c7",
+        "href": "/projects/qa-defect-triage/bugs/d9d1cf58-cde0-42e4-ab67-4ee9115f96c7"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:42.53385+00:00"
+    },
+    {
+      "id": "9e03c15d-9fe1-4c84-a1fb-716a73015b7b",
+      "entity_type": "bug",
+      "action": "bug.status_changed",
+      "action_label": "moved this defect to in progress",
+      "actor": {
+        "user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "email": "bk264-member2@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "65c8a4ef-66c4-462c-ae6f-de63536c0703",
+        "href": "/projects/qa-defect-triage/bugs/65c8a4ef-66c4-462c-ae6f-de63536c0703"
+      },
+      "payload": {
+        "status": "in_progress",
+        "previous_status": "open",
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a"
+      },
+      "created_at": "2027-01-01T05:14:41.888739+00:00"
+    },
+    {
+      "id": "3f8d1f30-a302-431c-955c-279f329114c6",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "65c8a4ef-66c4-462c-ae6f-de63536c0703",
+        "href": "/projects/qa-defect-triage/bugs/65c8a4ef-66c4-462c-ae6f-de63536c0703"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:41.726845+00:00"
+    },
+    {
+      "id": "4f32c20b-4ef3-427e-81c8-fc9a9f36fb42",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "e6b3d315-f453-4f6a-87c4-380cdb184686",
+        "href": "/projects/qa-defect-triage/bugs/e6b3d315-f453-4f6a-87c4-380cdb184686"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:41.105459+00:00"
+    },
+    {
+      "id": "88b859bf-eea5-4bcd-b800-b3b1af91f0d0",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to bk264-member2@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "6a9f2a74-1ae4-46aa-b127-3c7a03d08ca7",
+        "href": "/projects/qa-defect-triage/bugs/6a9f2a74-1ae4-46aa-b127-3c7a03d08ca7"
+      },
+      "payload": {
+        "assignee_user_id": "a8548f64-1aa8-43b1-9a5b-c44b27c4782a",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:39.939356+00:00"
+    },
+    {
+      "id": "75d4072e-63a7-496a-8ec8-ea8bf05d3f13",
+      "entity_type": "bug",
+      "action": "bug.assigned",
+      "action_label": "assigned this defect to luis-flores-qa@ambuusteln.resend.app",
+      "actor": {
+        "user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "email": "luis-flores-qa@ambuusteln.resend.app"
+      },
+      "item": {
+        "label": "a bug",
+        "entity_id": "53e0e034-e76f-4b89-b3e2-047c2374a515",
+        "href": "/projects/qa-defect-triage/bugs/53e0e034-e76f-4b89-b3e2-047c2374a515"
+      },
+      "payload": {
+        "assignee_user_id": "01166a16-607b-4fd2-b72e-288672ff1dd5",
+        "previous_assignee_user_id": null
+      },
+      "created_at": "2027-01-01T05:14:38.564311+00:00"
+    }
+  ],
+  "next_cursor": "MjAyNy0wMS0wMVQwNToxNDozOC41NjQzMTErMDA6MDB8NzVkNDA3MmUtNjNhNy00OTZhLThlYzgtZWE4YmYwNWQzZjEz"
+}
