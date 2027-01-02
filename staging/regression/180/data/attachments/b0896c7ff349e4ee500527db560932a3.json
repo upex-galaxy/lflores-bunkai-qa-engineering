@@ -1,0 +1,34 @@
+{
+  "story": {
+    "id": "5bd4130a-edd4-4240-8cd0-6cb801cbeea6",
+    "title": "sweep-us-1798865079240-oezfkS",
+    "status": "draft",
+    "archived_at": null
+  },
+  "criteria": [
+    {
+      "id": "0b6bbd65-2d46-4391-9f0e-0bb2786ea575",
+      "atcs": [
+        {
+          "id": "ed529435-d2d7-4660-a692-db27dc3c9b07",
+          "slug": "defect-triage/atc-0f865597",
+          "test": {
+            "id": "fa1ad211-3b51-4b47-9406-3db591ee2bb0",
+            "title": "gate-fixture-test-1798865124223-sKIw9Y",
+            "archived_at": null
+          },
+          "layer": "API",
+          "title": "gate-fixture-atc-1798865123664-45bi7H",
+          "module": {
+            "id": "589e386c-4220-4dbd-9519-66cf19f40c75",
+            "name": "Defect Triage"
+          },
+          "defects": [],
+          "latest_run": null,
+          "archived_at": null
+        }
+      ],
+      "title": "gate-fixture-ac-1798865123330-R3M3gA"
+    }
+  ]
+}

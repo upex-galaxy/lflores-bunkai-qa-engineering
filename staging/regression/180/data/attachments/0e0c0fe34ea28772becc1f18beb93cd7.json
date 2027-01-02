@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "cd650d74-ec8b-4548-ba79-a36a4e8c1bf4",
+    "slug": "defect-triage/atc-9f9756d6",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "f937a8fb-a3a6-4d7a-b64b-755e9f9f5669",
+        "content": "Seeded by BK-864 to fix the AC in a known coverage state",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "ATC awaiting cov-1798865217305-PCMS2H",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "589e386c-4220-4dbd-9519-66cf19f40c75",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2027-01-02T04:46:59.402513+00:00",
+    "project_id": "0fe6b7ba-20ef-4486-a7e4-16c7572adee3",
+    "updated_at": "2027-01-02T04:46:59.402513+00:00",
+    "archived_at": null,
+    "user_story_id": "9df2bd31-b357-42c0-91a8-1104cea155a4",
+    "acceptance_criterion_ids": [
+      "1890353e-67bc-4cf9-bb5c-4e7101f4e9fb"
+    ]
+  }
+}
